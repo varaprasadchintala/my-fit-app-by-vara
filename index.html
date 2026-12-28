@@ -5,45 +5,128 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="My 90D Fit" />
-  <title>My 90-Day Fitness App</title>
+  <meta name="apple-mobile-web-app-title" content="VARA PRO" />
+  <title>VARA'S 90D PRO — Varaprasad Chintala</title>
   <style>
-    :root { --bg: #0f172a; --card: #1e293b; --accent: #38bdf8; --green: #22c55e; --text: #f8fafc; --muted: #94a3b8; }
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px 14px 95px; }
-    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    h1 { font-size: 20px; margin: 0; color: var(--accent); }
-    .badge { background: #334155; padding: 4px 10px; border-radius: 12px; font-size: 12px; }
-    .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; }
-    .tab { background: var(--card); border: 1px solid #334155; color: var(--text); padding: 8px 14px; border-radius: 20px; font-size: 13px; white-space: nowrap; cursor: pointer; }
-    .tab.active { background: var(--accent); color: #0f172a; font-weight: 700; border-color: var(--accent); }
-    .card { background: var(--card); border-radius: 14px; padding: 14px; margin-bottom: 12px; border: 1px solid #334155; }
-    .ex-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .ex-title { font-weight: 600; font-size: 15px; }
-    .ex-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
-    .inputs { display: flex; gap: 8px; margin-top: 10px; align-items: center; }
-    input[type="text"], input[type="number"] { background: #0f172a; border: 1px solid #475569; color: var(--text); padding: 8px; border-radius: 8px; width: 90px; font-size: 14px; }
-    .check-btn { background: #334155; color: white; border: none; padding: 8px 12px; border-radius: 8px; font-size: 13px; cursor: pointer; margin-left: auto; }
-    .check-btn.done { background: var(--green); color: #052e16; font-weight: 700; }
-    .timer-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #020617; border-top: 1px solid #334155; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
-    .timer-display { font-size: 20px; font-weight: 700; color: var(--accent); }
-    .t-btn { background: var(--accent); color: #0f172a; border: none; padding: 8px 14px; border-radius: 8px; font-weight: 700; margin-left: 6px; cursor: pointer; }
-    .nav-bottom { display: flex; gap: 8px; margin-bottom: 14px; }
-    .nav-btn { flex: 1; padding: 10px; background: var(--card); border: 1px solid #334155; color: var(--text); border-radius: 10px; font-weight: 600; cursor: pointer; }
-    .nav-btn.active { border-color: var(--accent); color: var(--accent); }
-    .diet-item { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid #334155; font-size: 14px; }
+    :root {
+      --bg: #050811;
+      --card: rgba(17, 25, 45, 0.85);
+      --border: rgba(56, 189, 248, 0.25);
+      --accent: #38bdf8;
+      --gold: #fbbf24;
+      --green: #10b981;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top right, #172554 0%, #050811 45%);
+      color: var(--text);
+      padding: 16px 14px 105px;
+      min-height: 100vh;
+    }
+    .hero {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.95));
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(56, 189, 248, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand-tag { font-size: 10px; letter-spacing: 1.5px; color: var(--gold); font-weight: 800; text-transform: uppercase; }
+    h1 { font-size: 21px; margin: 3px 0; background: linear-gradient(90deg, #fff, #38bdf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 900; }
+    .creator { font-size: 11px; color: var(--muted); }
+    .creator b { color: #e2e8f0; }
+    .ring-box { text-align: center; background: rgba(56, 189, 248, 0.12); border: 1px solid var(--accent); padding: 8px 12px; border-radius: 14px; }
+    .ring-pct { font-size: 18px; font-weight: 900; color: var(--accent); }
+    .ring-lbl { font-size: 10px; color: var(--muted); }
+
+    .nav-bottom { display: flex; gap: 10px; margin-bottom: 14px; }
+    .nav-btn {
+      flex: 1; padding: 12px; background: var(--card); border: 1px solid var(--border);
+      color: var(--muted); border-radius: 14px; font-weight: 700; font-size: 14px; cursor: pointer; transition: 0.2s;
+    }
+    .nav-btn.active {
+      background: linear-gradient(90deg, rgba(56,189,248,0.2), rgba(129,140,248,0.2));
+      border-color: var(--accent); color: #fff; box-shadow: 0 4px 15px rgba(56, 189, 248, 0.25);
+    }
+
+    .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 10px; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      background: var(--card); border: 1px solid #26334d; color: var(--muted);
+      padding: 9px 15px; border-radius: 22px; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer;
+    }
+    .tab.active {
+      background: linear-gradient(90deg, #38bdf8, #3b82f6); color: #fff; font-weight: 800; border: none;
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.4);
+    }
+
+    .card {
+      background: var(--card); backdrop-filter: blur(12px); border-radius: 18px;
+      padding: 14px; margin-bottom: 12px; border: 1px solid var(--border);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+    }
+    .ex-top { display: flex; align-items: center; gap: 12px; }
+    .svg-box {
+      width: 62px; height: 62px; background: #090e1a; border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .ex-title { font-weight: 800; font-size: 15px; color: #fff; }
+    .ex-sub { font-size: 12px; color: #38bdf8; margin-top: 3px; font-weight: 500; }
+    .ex-tip { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .inputs { display: flex; gap: 8px; margin-top: 12px; align-items: center; }
+    input[type="text"], input[type="number"] {
+      background: #060a14; border: 1px solid #334155; color: #fff; padding: 9px 10px;
+      border-radius: 10px; width: 92px; font-size: 14px; font-weight: 600;
+    }
+    input:focus { outline: none; border-color: var(--accent); }
+    .check-btn {
+      background: #1e293b; color: #cbd5e1; border: 1px solid #334155; padding: 9px 14px;
+      border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; margin-left: auto;
+    }
+    .check-btn.done {
+      background: linear-gradient(90deg, #10b981, #059669); color: #fff; border: none;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+    }
+
+    .timer-bar {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(5, 8, 17, 0.96); backdrop-filter: blur(15px);
+      border-top: 1px solid rgba(56, 189, 248, 0.3); padding: 12px 16px;
+      display: flex; justify-content: space-between; align-items: center; z-index: 99;
+    }
+    .timer-display { font-size: 24px; font-weight: 900; color: var(--gold); font-variant-numeric: tabular-nums; }
+    .t-btn {
+      background: linear-gradient(90deg, #38bdf8, #2563eb); color: #fff; border: none;
+      padding: 9px 14px; border-radius: 10px; font-weight: 800; margin-left: 6px; cursor: pointer;
+    }
+    .diet-item { display: flex; align-items: center; gap: 10px; padding: 11px 0; border-bottom: 1px solid #1e293b; font-size: 13.5px; }
     .diet-item:last-child { border-bottom: none; }
     input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--green); flex-shrink: 0; }
+    .sig { text-align: center; font-size: 11px; color: var(--gold); margin-top: 20px; font-weight: 600; letter-spacing: 0.5px; }
   </style>
 </head>
 <body>
-  <header>
-    <h1>💪 90-Day Fit Tracker</h1>
-    <span class="badge" id="todayDate"></span>
-  </header>
+  <div class="hero">
+    <div>
+      <div class="brand-tag">⚡ VARA EDITION • 90-DAY TRANSFORMATION</div>
+      <h1>VARA'S 90D PRO</h1>
+      <div class="creator">Built by <b>Varaprasad Chintala</b> • 66kg → 60kg</div>
+    </div>
+    <div class="ring-box">
+      <div class="ring-pct" id="progPct">0%</div>
+      <div class="ring-lbl" id="todayDate">TODAY</div>
+    </div>
+  </div>
 
   <div class="nav-bottom">
-    <button class="nav-btn active" onclick="switchSection('workout', this)">🏋️ Workout</button>
+    <button class="nav-btn active" onclick="switchSection('workout', this)">🏋️ 3D Workout</button>
     <button class="nav-btn" onclick="switchSection('diet', this)">🥗 Diet & Weight</button>
   </div>
 
@@ -54,84 +137,99 @@
 
   <div id="dietSection" style="display:none;">
     <div class="card">
-      <div class="ex-title">⚖️ Weekly Weight Log (Target: 60–61 kg)</div>
+      <div class="ex-title">⚖️ Varaprasad's Weight Log (Target: 60.0 kg)</div>
       <div class="inputs">
         <input type="number" step="0.1" id="weightInput" placeholder="64.1 kg" />
         <button class="t-btn" onclick="saveWeight()">Save</button>
       </div>
-      <div id="weightHistory" class="ex-sub" style="margin-top:10px;"></div>
+      <div id="weightHistory" class="ex-sub" style="margin-top:10px;color:#fbbf24;"></div>
     </div>
 
     <div class="card">
-      <div class="ex-header">
-        <span class="ex-title">Daily Food Checklist</span>
+      <div class="ex-top" style="justify-content:space-between;">
+        <span class="ex-title">Daily Fuel Checklist</span>
         <button class="tab active" id="dietModeBtn" onclick="toggleDietMode()">Non-Veg Day</button>
       </div>
       <div id="dietList" style="margin-top:8px;"></div>
     </div>
   </div>
 
+  <div class="sig">★ CUSTOM ENGINEERED BY VARAPRASAD CHINTALA ★</div>
+
   <div class="timer-bar">
     <div>
-      <div style="font-size:11px;color:var(--muted);">REST TIMER</div>
+      <div style="font-size:10px;color:var(--muted);font-weight:700;">REST TIMER</div>
       <div class="timer-display" id="timerText">00:00</div>
     </div>
     <div>
       <button class="t-btn" onclick="startTimer(60)">60s</button>
       <button class="t-btn" onclick="startTimer(90)">90s</button>
-      <button class="t-btn" style="background:#ef4444;color:white;" onclick="resetTimer()">Stop</button>
+      <button class="t-btn" style="background:#ef4444;" onclick="resetTimer()">Stop</button>
     </div>
   </div>
   <script>
+    const icons = {
+      press: '<svg width="46" height="46" viewBox="0 0 60 60"><line x1="10" y1="48" x2="42" y2="32" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/><circle cx="38" cy="24" r="5" fill="#fbbf24"/><line x1="34" y1="28" x2="22" y2="38" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="28" y1="30" x2="28" y2="12" stroke="#10b981" stroke-width="3"/><rect x="20" y="10" width="16" height="4" rx="2" fill="#38bdf8"/></svg>',
+      fly: '<svg width="46" height="46" viewBox="0 0 60 60"><circle cx="30" cy="14" r="5" fill="#fbbf24"/><line x1="30" y1="20" x2="30" y2="38" stroke="#fff" stroke-width="4"/><path d="M10 14 Q20 32 28 34" fill="none" stroke="#38bdf8" stroke-width="3"/><path d="M50 14 Q40 32 32 34" fill="none" stroke="#38bdf8" stroke-width="3"/><circle cx="30" cy="34" r="3" fill="#10b981"/></svg>',
+      shoulder: '<svg width="46" height="46" viewBox="0 0 60 60"><circle cx="30" cy="16" r="5" fill="#fbbf24"/><line x1="30" y1="22" x2="30" y2="44" stroke="#fff" stroke-width="4"/><line x1="30" y1="26" x2="10" y2="24" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round"/><line x1="30" y1="26" x2="50" y2="24" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round"/><rect x="6" y="20" width="5" height="8" rx="1" fill="#10b981"/><rect x="49" y="20" width="5" height="8" rx="1" fill="#10b981"/></svg>',
+      tricep: '<svg width="46" height="46" viewBox="0 0 60 60"><circle cx="26" cy="16" r="5" fill="#fbbf24"/><line x1="26" y1="22" x2="26" y2="46" stroke="#fff" stroke-width="4"/><polyline points="26,25 34,30 34,44" fill="none" stroke="#38bdf8" stroke-width="3.5"/><line x1="42" y1="10" x2="42" y2="42" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3,2"/><line x1="31" y1="44" x2="38" y2="44" stroke="#10b981" stroke-width="4" stroke-linecap="round"/></svg>',
+      pull: '<svg width="46" height="46" viewBox="0 0 60 60"><line x1="8" y1="10" x2="52" y2="10" stroke="#94a3b8" stroke-width="3"/><circle cx="30" cy="24" r="5" fill="#fbbf24"/><line x1="30" y1="30" x2="30" y2="48" stroke="#fff" stroke-width="4"/><polyline points="16,10 20,24 30,28 40,24 44,10" fill="none" stroke="#38bdf8" stroke-width="3.5"/></svg>',
+      row: '<svg width="46" height="46" viewBox="0 0 60 60"><circle cx="40" cy="22" r="5" fill="#fbbf24"/><line x1="36" y1="26" x2="20" y2="34" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="20" y1="34" x2="16" y2="50" stroke="#fff" stroke-width="3.5"/><polyline points="34,28 34,40 34,46" fill="none" stroke="#38bdf8" stroke-width="3.5"/><rect x="28" y="45" width="12" height="5" rx="2" fill="#10b981"/></svg>',
+      bicep: '<svg width="46" height="46" viewBox="0 0 60 60"><circle cx="26" cy="15" r="5" fill="#fbbf24"/><line x1="26" y1="21" x2="26" y2="48" stroke="#fff" stroke-width="4"/><polyline points="26,25 32,36 42,26" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/><circle cx="43" cy="25" r="4" fill="#10b981"/></svg>',
+      squat: '<svg width="46" height="46" viewBox="0 0 60 60"><line x1="12" y1="18" x2="48" y2="18" stroke="#38bdf8" stroke-width="3.5"/><circle cx="12" cy="18" r="4" fill="#10b981"/><circle cx="48" cy="18" r="4" fill="#10b981"/><circle cx="30" cy="14" r="4.5" fill="#fbbf24"/><polyline points="30,20 26,34 38,38 34,52" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>',
+      abs: '<svg width="46" height="46" viewBox="0 0 60 60"><line x1="8" y1="48" x2="52" y2="48" stroke="#334155" stroke-width="3"/><circle cx="16" cy="36" r="4.5" fill="#fbbf24"/><polyline points="20,38 36,38 48,46" fill="none" stroke="#10b981" stroke-width="4" stroke-linecap="round"/><line x1="20" y1="38" x2="20" y2="47" stroke="#38bdf8" stroke-width="3.5"/></svg>',
+      cardio: '<svg width="46" height="46" viewBox="0 0 60 60"><line x1="10" y1="50" x2="50" y2="36" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="14" r="4.5" fill="#fbbf24"/><polyline points="30,20 28,32 20,44" fill="none" stroke="#fff" stroke-width="3.5"/><polyline points="28,32 38,38" fill="none" stroke="#10b981" stroke-width="3.5"/></svg>'
+    };
+
     const splits = {
       "Mon: Push 1": [
-        { name: "Incline DB Press", target: "4 sets × 8–10 (22.5 kg | 3s slow down)" },
-        { name: "Decline Press / Chest Dips", target: "3 sets × 10–12 (1s pause)" },
-        { name: "High-to-Low Cable Fly", target: "3 sets × 12–15 + Drop Set" },
-        { name: "Seated DB Shoulder Press", target: "3 sets × 8–10" },
-        { name: "DB Lateral Raises", target: "4 sets × 15 + 5kg Drop Set" },
-        { name: "Overhead Tricep Ext + Rope Pushdown", target: "3 sets × 12 each" },
-        { name: "Abs + 15m Incline Walk", target: "Cable Crunches 3×15, Leg Raises 3×12" }
+        { ic: "press", name: "Incline DB Press", target: "4 sets × 8–10 (22.5 kg)", tip: "3s slow down • Upper chest lift" },
+        { ic: "press", name: "Decline Press / Chest Dips", target: "3 sets × 10–12", tip: "1s pause bottom • Lower chest" },
+        { ic: "fly", name: "High-to-Low Cable Fly", target: "3 sets × 12–15 + Drop Set", tip: "Cross hands 2s squeeze • Center cut" },
+        { ic: "shoulder", name: "Seated DB Shoulder Press", target: "3 sets × 8–10", tip: "Full range • Front & overall delts" },
+        { ic: "shoulder", name: "DB Lateral Raises", target: "4 sets × 15 + 5kg Drop Set", tip: "Push out wide • 3D broad look" },
+        { ic: "tricep", name: "Overhead Ext + Rope Pushdown", target: "3 sets × 12 each", tip: "Full stretch • Hanging triceps" },
+        { ic: "abs", name: "Weighted Abs + 15m Incline Walk", target: "Cable Crunch 3×15, Leg Raise 3×12", tip: "Lock hips • Squeeze abs hard" }
       ],
       "Tue: Pull 1": [
-        { name: "Pull-ups (Rest-Pause)", target: "3 sets × Max (6 + 15s rest + 3)" },
-        { name: "Wide-Grip Lat Pulldown", target: "4 sets × 8–10 (45 kg)" },
-        { name: "Seated Cable Row (V-Grip)", target: "3 sets × 10–12" },
-        { name: "Single-Arm DB Row", target: "3 sets × 10/side (17.5–20 kg)" },
-        { name: "Rear Delt Fly + DB Shrugs", target: "Rear Delt 3×15, Shrugs 2×12 (22.5kg)" },
-        { name: "Barbell Curls + Hammer Curls", target: "3 sets × 10–12 each" },
-        { name: "20m Incline Treadmill Walk", target: "Incline 8–10 | Speed 5.0–5.2" }
+        { ic: "pull", name: "Pull-ups (Rest-Pause)", target: "3 sets × Max (6 + 15s + 3)", tip: "Wide grip • V-taper width" },
+        { ic: "pull", name: "Wide-Grip Lat Pulldown", target: "4 sets × 8–10 (45 kg)", tip: "Pull with elbows • 3s slow up" },
+        { ic: "row", name: "Seated Cable Row (V-Grip)", target: "3 sets × 10–12", tip: "Keep back straight • Squeeze lats" },
+        { ic: "row", name: "Single-Arm DB Row", target: "3 sets × 10/side (17.5–20 kg)", tip: "Pull to hip pocket • Back thickness" },
+        { ic: "shoulder", name: "Rear Delt Fly + DB Shrugs", target: "Rear Delt 3×15, Shrugs 2×12", tip: "22.5 kg shrugs • 3D rear cap" },
+        { ic: "bicep", name: "Barbell Curls + Hammer Curls", target: "3 sets × 10–12 each", tip: "No swinging • Drop set last set" },
+        { ic: "cardio", name: "20m Incline Treadmill Walk", target: "Incline 8–10 | Speed 5.0–5.2", tip: "No holding handles • Belly burn" }
       ],
       "Wed: Legs 1": [
-        { name: "Barbell Back Squats", target: "4 sets × 8–10 (60 kg target)" },
-        { name: "45° Leg Press (High Foot)", target: "3 sets × 10–12 (100 kg+)" },
-        { name: "Dumbbell RDL (Glutes)", target: "3 sets × 10–12 (15 kg each)" },
-        { name: "Leg Extension + Leg Curl", target: "3 sets × 12–15 each" },
-        { name: "Calf Raises", target: "4 sets × 15–20 (2s hold top)" },
-        { name: "Side Abs + 15m Cycling", target: "Woodchops 3×12/side + Plank 3×60s" }
+        { ic: "squat", name: "Barbell Back Squats", target: "4 sets × 8–10 (60 kg target)", tip: "Parallel depth • Tight core" },
+        { ic: "squat", name: "45° Leg Press (High Foot)", target: "3 sets × 10–12 (100 kg+)", tip: "Feet high on plate • Glutes & quads" },
+        { ic: "row", name: "Dumbbell RDL (Glutes)", target: "3 sets × 10–12 (15 kg each)", tip: "Hinge hips back • Flat back" },
+        { ic: "squat", name: "Leg Extension + Leg Curl", target: "3 sets × 12–15 each", tip: "1s squeeze top • Full leg shape" },
+        { ic: "squat", name: "Calf Raises", target: "4 sets × 15–20", tip: "2s pause at top • Thick calves" },
+        { ic: "abs", name: "Side Abs + 15m Cycling", target: "Woodchops 3×12 + Plank 3×60s", tip: "Trim love handles • Low impact" }
       ],
       "Thu: Push 2": [
-        { name: "Flat Barbell Bench Press", target: "4 sets × 8–10 (40 kg target)" },
-        { name: "Incline DB Fly / Pec Deck", target: "3 sets × 12–15" },
-        { name: "Low-to-High Cable Fly", target: "3 sets × 12–15" },
-        { name: "Single-Arm Cable Lateral Raises", target: "4 sets × 15" },
-        { name: "Face Pulls (Rear Delts)", target: "3 sets × 15" },
-        { name: "Close-Grip Press + Cable Kickbacks", target: "3 sets × 12 each" },
-        { name: "20m Incline Treadmill Walk", target: "Incline 8–10 | Speed 5.0–5.2" }
+        { ic: "press", name: "Flat Barbell Bench Press", target: "4 sets × 8–10 (40 kg target)", tip: "Control bar to mid-chest" },
+        { ic: "fly", name: "Incline DB Fly / Pec Deck", target: "3 sets × 12–15", tip: "Deep chest stretch" },
+        { ic: "fly", name: "Low-to-High Cable Fly", target: "3 sets × 12–15", tip: "Upper chest line definition" },
+        { ic: "shoulder", name: "Single-Arm Cable Lateral Raise", target: "4 sets × 15 each", tip: "Constant tension • 3D delts" },
+        { ic: "pull", name: "Face Pulls (Rear Delts)", target: "3 sets × 15", tip: "Pull to forehead • Upright posture" },
+        { ic: "tricep", name: "Close-Grip Press + Kickbacks", target: "3 sets × 12 each", tip: "Horseshoe tricep cut" },
+        { ic: "cardio", name: "20m Incline Treadmill Walk", target: "Incline 8–10 | Speed 5.0–5.2", tip: "Steady fat burn zone" }
       ],
       "Fri: Pull 2": [
-        { name: "Close-Grip Lat Pulldown", target: "4 sets × 8–10" },
-        { name: "Bent-Over Barbell Row", target: "3 sets × 8–10" },
-        { name: "Straight-Arm Cable Pulldown", target: "3 sets × 12–15" },
-        { name: "Incline DB Curls + Cable Curls", target: "3 sets × 12 each" },
-        { name: "Weighted Abs + 15m Incline Walk", target: "Cable Crunches 3×15, Leg Raises 3×12" }
+        { ic: "pull", name: "Close-Grip Lat Pulldown", target: "4 sets × 8–10", tip: "Lower lat V-taper" },
+        { ic: "row", name: "Bent-Over Barbell Row", target: "3 sets × 8–10", tip: "Mid-back density" },
+        { ic: "pull", name: "Straight-Arm Cable Pulldown", target: "3 sets × 12–15", tip: "Keep arms straight • Lat isolation" },
+        { ic: "bicep", name: "Incline DB Curls + Cable Curls", target: "3 sets × 12 each", tip: "Long head bicep peak" },
+        { ic: "abs", name: "Weighted Abs + 15m Incline Walk", target: "Cable Crunch 3×15, Leg Raise 3×12", tip: "Six-pack thickness" }
       ],
       "Sat: Legs & Arms": [
-        { name: "DB Goblet Squats + Walking Lunges", target: "3×12 + 3×10/leg" },
-        { name: "Dumbbell RDL + Calf Raises", target: "3×12 + 4×15–20" },
-        { name: "EZ-Bar Curls + Overhead Tricep Ext", target: "3 Supersets × 10–12" },
-        { name: "Hammer Curls + Rope Pushdown", target: "3 Supersets × 12–15" },
-        { name: "20m Incline Treadmill Walk", target: "Incline 8–10 | Speed 5.0–5.2" }
+        { ic: "squat", name: "DB Goblet Squats + Lunges", target: "3×12 + 3×10/leg", tip: "Athletic leg conditioning" },
+        { ic: "row", name: "Dumbbell RDL + Calf Raises", target: "3×12 + 4×15–20", tip: "Glutes & calves finish" },
+        { ic: "bicep", name: "EZ-Bar Curls + Overhead Ext", target: "3 Supersets × 10–12", tip: "Zero rest between bicep & tricep" },
+        { ic: "tricep", name: "Hammer Curls + Rope Pushdown", target: "3 Supersets × 12–15", tip: "Maximum arm pump" },
+        { ic: "cardio", name: "20m Incline Treadmill Walk", target: "Incline 8–10 | Speed 5.0–5.2", tip: "Weekly fat burn finisher" }
       ]
     };
 
@@ -140,7 +238,7 @@
         "5:30 AM: 5 Almonds + Black Coffee / Green Tea (No Sugar)",
         "8:15 AM: 4 Eggs (2 Whole + 2 Whites) + 2 Handfuls Sprouts + 2 Thin Rotis/Oats",
         "1:30 PM: 1 Small Cup Rice + 150g Chicken (Less Oil) + Veggies + Curd",
-        "5:00 PM: 1 Carrot + Roasted Chana / Buttermilk",
+        "5:00 PM: 1 Carrot + Roasted Chana / Buttermilk (Face Glow)",
         "8:00 PM: 2 Thin Chapati Dosas + 100g Chicken / 3 Egg Whites + Salad (No Rice)",
         "Water: 3.5–4 Liters & Sleep before 10:30 PM"
       ],
@@ -148,7 +246,7 @@
         "5:30 AM: 5 Almonds + Black Coffee / Green Tea (No Sugar)",
         "8:15 AM: 2 Handfuls Sprouts + 1 Glass Milk/Curd + 2 Thin Chapati Dosas",
         "1:30 PM: 1 Small Cup Rice + 50g Soya Chunks Curry + Thick Dal + Curd",
-        "5:00 PM: 1 Carrot + 40g Roasted Chana",
+        "5:00 PM: 1 Carrot + 40g Roasted Chana (Face Glow)",
         "8:00 PM: 2 Thin Chapati Dosas + 50g Soya Chunks Bhurji + Salad (No Rice)",
         "Water: 3.5–4 Liters & Sleep before 10:30 PM"
       ]
@@ -156,9 +254,19 @@
 
     let currentDay = Object.keys(splits)[0];
     let isVeg = false;
-    let savedData = JSON.parse(localStorage.getItem("fitApp90D") || "{}");
+    let savedData = JSON.parse(localStorage.getItem("varaFitPro90") || "{}");
     const todayStr = new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short" });
     document.getElementById("todayDate").innerText = todayStr;
+
+    function updateProgress() {
+      const list = splits[currentDay];
+      let done = 0;
+      list.forEach((_, i) => {
+        const k = currentDay + "_" + i;
+        if (savedData[k] && savedData[k].doneDate === todayStr) done++;
+      });
+      document.getElementById("progPct").innerText = Math.round((done / list.length) * 100) + "%";
+    }
 
     function renderTabs() {
       const container = document.getElementById("dayTabs");
@@ -183,8 +291,13 @@
         const card = document.createElement("div");
         card.className = "card";
 
-        const header = document.createElement("div");
-        header.className = "ex-header";
+        const top = document.createElement("div");
+        top.className = "ex-top";
+
+        const svgWrap = document.createElement("div");
+        svgWrap.className = "svg-box";
+        svgWrap.innerHTML = icons[ex.ic] || icons.press;
+
         const info = document.createElement("div");
         const title = document.createElement("div");
         title.className = "ex-title";
@@ -192,9 +305,15 @@
         const sub = document.createElement("div");
         sub.className = "ex-sub";
         sub.textContent = ex.target;
+        const tip = document.createElement("div");
+        tip.className = "ex-tip";
+        tip.textContent = ex.tip;
+
         info.appendChild(title);
         info.appendChild(sub);
-        header.appendChild(info);
+        info.appendChild(tip);
+        top.appendChild(svgWrap);
+        top.appendChild(info);
 
         const inputs = document.createElement("div");
         inputs.className = "inputs";
@@ -220,22 +339,23 @@
         inputs.appendChild(repInput);
         inputs.appendChild(btn);
 
-        card.appendChild(header);
+        card.appendChild(top);
         card.appendChild(inputs);
         list.appendChild(card);
       });
+      updateProgress();
     }
 
     function updateEx(key, field, val) {
       if (!savedData[key]) savedData[key] = { wt: "", reps: "", doneDate: "" };
       savedData[key][field] = val;
-      localStorage.setItem("fitApp90D", JSON.stringify(savedData));
+      localStorage.setItem("varaFitPro90", JSON.stringify(savedData));
     }
 
     function toggleDone(key) {
       if (!savedData[key]) savedData[key] = { wt: "", reps: "", doneDate: "" };
       savedData[key].doneDate = savedData[key].doneDate === todayStr ? "" : todayStr;
-      localStorage.setItem("fitApp90D", JSON.stringify(savedData));
+      localStorage.setItem("varaFitPro90", JSON.stringify(savedData));
       renderWorkouts();
     }
 
@@ -275,12 +395,36 @@
 
     function toggleDietCheck(key, val) {
       savedData[key] = val;
-      localStorage.setItem("fitApp90D", JSON.stringify(savedData));
+      localStorage.setItem("varaFitPro90", JSON.stringify(savedData));
     }
-    function resetTimer() {
+
+    function saveWeight() {
+      const val = document.getElementById("weightInput").value;
+      if (!val) return;
+      if (!Array.isArray(savedData.weights)) savedData.weights = [];
+      savedData.weights.unshift(todayStr + ": " + val + " kg");
+      localStorage.setItem("varaFitPro90", JSON.stringify(savedData));
+      document.getElementById("weightInput").value = "";
+      renderWeights();
+    }
+
+    function renderWeights() {
+      const hist = savedData.weights || ["Start: 66.0 kg", "Latest: 64.1 kg"];
+      document.getElementById("weightHistory").innerText = "History: " + hist.slice(0, 5).join("  |  ");
+    }
+
+    let timerInterval;
+    function startTimer(sec) {
       clearInterval(timerInterval);
-      document.getElementById("timerText").innerText = "00:00";
+      let rem = sec;
+      updateTimerDisplay(rem);
+      timerInterval = setInterval(function() {
+        rem--;
+        updateTimerDisplay(rem);
+        if (rem <= 0) { clearInterval(timerInterval); alert("Rest Done, Vara! Next Set 💪"); }
+      }, 1000);
     }
+    function resetTimer() { clearInterval(timerInterval); document.getElementById("timerText").innerText = "00:00"; }
     function updateTimerDisplay(s) {
       const m = String(Math.floor(s / 60)).padStart(2, "0");
       const sec = String(s % 60).padStart(2, "0");
