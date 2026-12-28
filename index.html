@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="My 90D Fit" />
+  <title>My 90-Day Fitness App</title>
+  <style>
+    :root { --bg: #0f172a; --card: #1e293b; --accent: #38bdf8; --green: #22c55e; --text: #f8fafc; --muted: #94a3b8; }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px 14px 95px; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    h1 { font-size: 20px; margin: 0; color: var(--accent); }
+    .badge { background: #334155; padding: 4px 10px; border-radius: 12px; font-size: 12px; }
+    .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; }
+    .tab { background: var(--card); border: 1px solid #334155; color: var(--text); padding: 8px 14px; border-radius: 20px; font-size: 13px; white-space: nowrap; cursor: pointer; }
+    .tab.active { background: var(--accent); color: #0f172a; font-weight: 700; border-color: var(--accent); }
+    .card { background: var(--card); border-radius: 14px; padding: 14px; margin-bottom: 12px; border: 1px solid #334155; }
+    .ex-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .ex-title { font-weight: 600; font-size: 15px; }
+    .ex-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .inputs { display: flex; gap: 8px; margin-top: 10px; align-items: center; }
+    input[type="text"], input[type="number"] { background: #0f172a; border: 1px solid #475569; color: var(--text); padding: 8px; border-radius: 8px; width: 90px; font-size: 14px; }
+    .check-btn { background: #334155; color: white; border: none; padding: 8px 12px; border-radius: 8px; font-size: 13px; cursor: pointer; margin-left: auto; }
+    .check-btn.done { background: var(--green); color: #052e16; font-weight: 700; }
+    .timer-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #020617; border-top: 1px solid #334155; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
+    .timer-display { font-size: 20px; font-weight: 700; color: var(--accent); }
+    .t-btn { background: var(--accent); color: #0f172a; border: none; padding: 8px 14px; border-radius: 8px; font-weight: 700; margin-left: 6px; cursor: pointer; }
+    .nav-bottom { display: flex; gap: 8px; margin-bottom: 14px; }
+    .nav-btn { flex: 1; padding: 10px; background: var(--card); border: 1px solid #334155; color: var(--text); border-radius: 10px; font-weight: 600; cursor: pointer; }
+    .nav-btn.active { border-color: var(--accent); color: var(--accent); }
+    .diet-item { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid #334155; font-size: 14px; }
+    .diet-item:last-child { border-bottom: none; }
+    input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--green); flex-shrink: 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>💪 90-Day Fit Tracker</h1>
+    <span class="badge" id="todayDate"></span>
+  </header>
+
+  <div class="nav-bottom">
+    <button class="nav-btn active" onclick="switchSection('workout', this)">🏋️ Workout</button>
+    <button class="nav-btn" onclick="switchSection('diet', this)">🥗 Diet & Weight</button>
+  </div>
+
+  <div id="workoutSection">
+    <div class="tabs" id="dayTabs"></div>
+    <div id="workoutList"></div>
+  </div>
+
+  <div id="dietSection" style="display:none;">
+    <div class="card">
+      <div class="ex-title">⚖️ Weekly Weight Log (Target: 60–61 kg)</div>
+      <div class="inputs">
+        <input type="number" step="0.1" id="weightInput" placeholder="64.1 kg" />
+        <button class="t-btn" onclick="saveWeight()">Save</button>
+      </div>
+      <div id="weightHistory" class="ex-sub" style="margin-top:10px;"></div>
+    </div>
+
+    <div class="card">
+      <div class="ex-header">
+        <span class="ex-title">Daily Food Checklist</span>
+        <button class="tab active" id="dietModeBtn" onclick="toggleDietMode()">Non-Veg Day</button>
+      </div>
+      <div id="dietList" style="margin-top:8px;"></div>
+    </div>
+  </div>
+
+  <div class="timer-bar">
+    <div>
+      <div style="font-size:11px;color:var(--muted);">REST TIMER</div>
+      <div class="timer-display" id="timerText">00:00</div>
+    </div>
+    <div>
+      <button class="t-btn" onclick="startTimer(60)">60s</button>
+      <button class="t-btn" onclick="startTimer(90)">90s</button>
+      <button class="t-btn" style="background:#ef4444;color:white;" onclick="resetTimer()">Stop</button>
+    </div>
+  </div>
+  <script>
+    const splits = {
+      "Mon: Push 1": [
+        { name: "Incline DB Press", target: "4 sets × 8–10 (22.5 kg | 3s slow down)" },
+        { name: "Decline Press / Chest Dips", target: "3 sets × 10–12 (1s pause)" },
+        { name: "High-to-Low Cable Fly", target: "3 sets × 12–15 + Drop Set" },
+        { name: "Seated DB Shoulder Press", target: "3 sets × 8–10" },
+        { name: "DB Lateral Raises", target: "4 sets × 15 + 5kg Drop Set" },
+        { name: "Overhead Tricep Ext + Rope Pushdown", target: "3 sets × 12 each" },
+        { name: "Abs + 15m Incline Walk", target: "Cable Crunches 3×15, Leg Raises 3×12" }
+      ],
+      "Tue: Pull 1": [
+        { name: "Pull-ups (Rest-Pause)", target: "3 sets × Max (6 + 15s rest + 3)" },
+        { name: "Wide-Grip Lat Pulldown", target: "4 sets × 8–10 (45 kg)" },
+        { name: "Seated Cable Row (V-Grip)", target: "3 sets × 10–12" },
+        { name: "Single-Arm DB Row", target: "3 sets × 10/side (17.5–20 kg)" },
+        { name: "Rear Delt Fly + DB Shrugs", target: "Rear Delt 3×15, Shrugs 2×12 (22.5kg)" },
+        { name: "Barbell Curls + Hammer Curls", target: "3 sets × 10–12 each" },
+        { name: "20m Incline Treadmill Walk", target: "Incline 8–10 | Speed 5.0–5.2" }
+      ],
+      "Wed: Legs 1": [
+        { name: "Barbell Back Squats", target: "4 sets × 8–10 (60 kg target)" },
+        { name: "45° Leg Press (High Foot)", target: "3 sets × 10–12 (100 kg+)" },
+        { name: "Dumbbell RDL (Glutes)", target: "3 sets × 10–12 (15 kg each)" },
+        { name: "Leg Extension + Leg Curl", target: "3 sets × 12–15 each" },
+        { name: "Calf Raises", target: "4 sets × 15–20 (2s hold top)" },
+        { name: "Side Abs + 15m Cycling", target: "Woodchops 3×12/side + Plank 3×60s" }
+      ],
+      "Thu: Push 2": [
+        { name: "Flat Barbell Bench Press", target: "4 sets × 8–10 (40 kg target)" },
+        { name: "Incline DB Fly / Pec Deck", target: "3 sets × 12–15" },
+        { name: "Low-to-High Cable Fly", target: "3 sets × 12–15" },
+        { name: "Single-Arm Cable Lateral Raises", target: "4 sets × 15" },
+        { name: "Face Pulls (Rear Delts)", target: "3 sets × 15" },
+        { name: "Close-Grip Press + Cable Kickbacks", target: "3 sets × 12 each" },
+        { name: "20m Incline Treadmill Walk", target: "Incline 8–10 | Speed 5.0–5.2" }
+      ],
+      "Fri: Pull 2": [
+        { name: "Close-Grip Lat Pulldown", target: "4 sets × 8–10" },
+        { name: "Bent-Over Barbell Row", target: "3 sets × 8–10" },
+        { name: "Straight-Arm Cable Pulldown", target: "3 sets × 12–15" },
+        { name: "Incline DB Curls + Cable Curls", target: "3 sets × 12 each" },
+        { name: "Weighted Abs + 15m Incline Walk", target: "Cable Crunches 3×15, Leg Raises 3×12" }
+      ],
+      "Sat: Legs & Arms": [
+        { name: "DB Goblet Squats + Walking Lunges", target: "3×12 + 3×10/leg" },
+        { name: "Dumbbell RDL + Calf Raises", target: "3×12 + 4×15–20" },
+        { name: "EZ-Bar Curls + Overhead Tricep Ext", target: "3 Supersets × 10–12" },
+        { name: "Hammer Curls + Rope Pushdown", target: "3 Supersets × 12–15" },
+        { name: "20m Incline Treadmill Walk", target: "Incline 8–10 | Speed 5.0–5.2" }
+      ]
+    };
+
+    const diets = {
+      nonveg: [
+        "5:30 AM: 5 Almonds + Black Coffee / Green Tea (No Sugar)",
+        "8:15 AM: 4 Eggs (2 Whole + 2 Whites) + 2 Handfuls Sprouts + 2 Thin Rotis/Oats",
+        "1:30 PM: 1 Small Cup Rice + 150g Chicken (Less Oil) + Veggies + Curd",
+        "5:00 PM: 1 Carrot + Roasted Chana / Buttermilk",
+        "8:00 PM: 2 Thin Chapati Dosas + 100g Chicken / 3 Egg Whites + Salad (No Rice)",
+        "Water: 3.5–4 Liters & Sleep before 10:30 PM"
+      ],
+      veg: [
+        "5:30 AM: 5 Almonds + Black Coffee / Green Tea (No Sugar)",
+        "8:15 AM: 2 Handfuls Sprouts + 1 Glass Milk/Curd + 2 Thin Chapati Dosas",
+        "1:30 PM: 1 Small Cup Rice + 50g Soya Chunks Curry + Thick Dal + Curd",
+        "5:00 PM: 1 Carrot + 40g Roasted Chana",
+        "8:00 PM: 2 Thin Chapati Dosas + 50g Soya Chunks Bhurji + Salad (No Rice)",
+        "Water: 3.5–4 Liters & Sleep before 10:30 PM"
+      ]
+    };
+
+    let currentDay = Object.keys(splits)[0];
+    let isVeg = false;
+    let savedData = JSON.parse(localStorage.getItem("fitApp90D") || "{}");
+    const todayStr = new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+    document.getElementById("todayDate").innerText = todayStr;
+
+    function renderTabs() {
+      const container = document.getElementById("dayTabs");
+      container.innerHTML = "";
+      Object.keys(splits).forEach(day => {
+        const btn = document.createElement("button");
+        btn.className = "tab" + (day === currentDay ? " active" : "");
+        btn.innerText = day;
+        btn.onclick = () => { currentDay = day; renderTabs(); renderWorkouts(); };
+        container.appendChild(btn);
+      });
+    }
+
+    function renderWorkouts() {
+      const list = document.getElementById("workoutList");
+      list.innerHTML = "";
+      splits[currentDay].forEach(function(ex, idx) {
+        const key = currentDay + "_" + idx;
+        const itemData = savedData[key] || { wt: "", reps: "", doneDate: "" };
+        const isDoneToday = itemData.doneDate === todayStr;
+
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const header = document.createElement("div");
+        header.className = "ex-header";
+        const info = document.createElement("div");
+        const title = document.createElement("div");
+        title.className = "ex-title";
+        title.textContent = ex.name;
+        const sub = document.createElement("div");
+        sub.className = "ex-sub";
+        sub.textContent = ex.target;
+        info.appendChild(title);
+        info.appendChild(sub);
+        header.appendChild(info);
+
+        const inputs = document.createElement("div");
+        inputs.className = "inputs";
+
+        const wtInput = document.createElement("input");
+        wtInput.type = "text";
+        wtInput.placeholder = "Weight (kg)";
+        wtInput.value = itemData.wt;
+        wtInput.onchange = function() { updateEx(key, "wt", this.value); };
+
+        const repInput = document.createElement("input");
+        repInput.type = "text";
+        repInput.placeholder = "Reps";
+        repInput.value = itemData.reps;
+        repInput.onchange = function() { updateEx(key, "reps", this.value); };
+
+        const btn = document.createElement("button");
+        btn.className = "check-btn" + (isDoneToday ? " done" : "");
+        btn.textContent = isDoneToday ? "✓ Done" : "Mark Done";
+        btn.onclick = function() { toggleDone(key); };
+
+        inputs.appendChild(wtInput);
+        inputs.appendChild(repInput);
+        inputs.appendChild(btn);
+
+        card.appendChild(header);
+        card.appendChild(inputs);
+        list.appendChild(card);
+      });
+    }
+
+    function updateEx(key, field, val) {
+      if (!savedData[key]) savedData[key] = { wt: "", reps: "", doneDate: "" };
+      savedData[key][field] = val;
+      localStorage.setItem("fitApp90D", JSON.stringify(savedData));
+    }
+
+    function toggleDone(key) {
+      if (!savedData[key]) savedData[key] = { wt: "", reps: "", doneDate: "" };
+      savedData[key].doneDate = savedData[key].doneDate === todayStr ? "" : todayStr;
+      localStorage.setItem("fitApp90D", JSON.stringify(savedData));
+      renderWorkouts();
+    }
+
+    function switchSection(sec, btn) {
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("workoutSection").style.display = sec === "workout" ? "block" : "none";
+      document.getElementById("dietSection").style.display = sec === "diet" ? "block" : "none";
+      if (sec === "diet") { renderDiet(); renderWeights(); }
+    }
+
+    function toggleDietMode() {
+      isVeg = !isVeg;
+      document.getElementById("dietModeBtn").innerText = isVeg ? "Veg Day (Tue/Sat)" : "Non-Veg Day";
+      renderDiet();
+    }
+
+    function renderDiet() {
+      const list = document.getElementById("dietList");
+      list.innerHTML = "";
+      const items = isVeg ? diets.veg : diets.nonveg;
+      items.forEach(function(txt, idx) {
+        const dKey = "diet_" + todayStr + "_" + isVeg + "_" + idx;
+        const div = document.createElement("div");
+        div.className = "diet-item";
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = !!savedData[dKey];
+        cb.onchange = function() { toggleDietCheck(dKey, this.checked); };
+        const span = document.createElement("span");
+        span.textContent = txt;
+        div.appendChild(cb);
+        div.appendChild(span);
+        list.appendChild(div);
+      });
+    }
+
+    function toggleDietCheck(key, val) {
+      savedData[key] = val;
+      localStorage.setItem("fitApp90D", JSON.stringify(savedData));
+    }
+    function resetTimer() {
+      clearInterval(timerInterval);
+      document.getElementById("timerText").innerText = "00:00";
+    }
+    function updateTimerDisplay(s) {
+      const m = String(Math.floor(s / 60)).padStart(2, "0");
+      const sec = String(s % 60).padStart(2, "0");
+      document.getElementById("timerText").innerText = m + ":" + sec;
+    }
+
+    renderTabs();
+    renderWorkouts();
+  </script>
+</body>
+</html>
