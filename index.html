@@ -6,6 +6,89 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="VARA PRO" />
+    <link id="appIcon" rel="apple-touch-icon" href="" />
+  <script>
+    (function() {
+      const c = document.createElement("canvas");
+      c.width = 512; c.height = 512;
+      const ctx = c.getContext("2d");
+
+      // Dark Royal Gradient Background
+      const bg = ctx.createLinearGradient(0, 0, 512, 512);
+      bg.addColorStop(0, "#090d16");
+      bg.addColorStop(1, "#172554");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, 512, 512);
+
+      // Neon Blue Outer Glow Ring
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 14;
+      ctx.beginPath();
+      ctx.arc(256, 240, 195, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Left & Right Flexed Bicep Muscles (Gold-Amber)
+      ctx.strokeStyle = "#fbbf24";
+      ctx.lineWidth = 24;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      // Left Muscle Arm
+      ctx.beginPath();
+      ctx.moveTo(145, 250);
+      ctx.quadraticCurveTo(95, 260, 92, 195);
+      ctx.quadraticCurveTo(92, 155, 130, 150);
+      ctx.stroke();
+      // Left Bicep Peak
+      ctx.fillStyle = "#f59e0b";
+      ctx.beginPath();
+      ctx.arc(122, 212, 24, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Right Muscle Arm
+      ctx.beginPath();
+      ctx.moveTo(367, 250);
+      ctx.quadraticCurveTo(417, 260, 420, 195);
+      ctx.quadraticCurveTo(420, 155, 382, 150);
+      ctx.stroke();
+      // Right Bicep Peak
+      ctx.beginPath();
+      ctx.arc(390, 212, 24, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Big 3D Highlighted "V" Letter in Center
+      const vGrad = ctx.createLinearGradient(160, 130, 350, 340);
+      vGrad.addColorStop(0, "#ffffff");
+      vGrad.addColorStop(0.5, "#38bdf8");
+      vGrad.addColorStop(1, "#fbbf24");
+      ctx.fillStyle = vGrad;
+      ctx.beginPath();
+      ctx.moveTo(155, 135);
+      ctx.lineTo(212, 135);
+      ctx.lineTo(256, 275);
+      ctx.lineTo(300, 135);
+      ctx.lineTo(357, 135);
+      ctx.lineTo(280, 345);
+      ctx.lineTo(232, 345);
+      ctx.closePath();
+      ctx.fill();
+
+      // Dumbbell Bar & Plates at Bottom
+      ctx.fillStyle = "#38bdf8";
+      ctx.fillRect(145, 382, 222, 14);
+      ctx.fillStyle = "#fbbf24";
+      ctx.fillRect(125, 362, 24, 54);
+      ctx.fillRect(363, 362, 24, 54);
+
+      // Brand Text
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "900 34px -apple-system, Arial, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("VARA PRO", 256, 468);
+
+      document.getElementById("appIcon").href = c.toDataURL("image/png");
+    })();
+  </script>
+
   <title>VARA'S 90D PRO — Varaprasad Chintala</title>
   <style>
     :root {
