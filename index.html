@@ -233,14 +233,17 @@
   </div>
 
   <div id="dietSection" style="display:none;">
-    <div class="card">
-      <div class="ex-title">⚖️ Varaprasad's Weight Log (Target: 60.0 kg)</div>
-      <div class="inputs">
-        <input type="number" step="0.1" id="weightInput" placeholder="64.1 kg" />
-        <button class="t-btn" onclick="saveWeight()">Save</button>
+      <div class="card">
+      <div class="ex-title">⚖️ Vara's Cloud Body Log (70kg → 60kg)</div>
+      <div class="inputs" style="flex-wrap:wrap;">
+        <input type="number" step="0.1" id="weightInput" placeholder="Empty Wt (kg)" />
+        <input type="text" id="waistInput" placeholder="Waist (cm)" />
+        <input type="text" id="noteInput" placeholder="Notes" style="width:130px;" />
+        <button class="t-btn" onclick="saveWeight()">Save to Sheet</button>
       </div>
       <div id="weightHistory" class="ex-sub" style="margin-top:10px;color:#fbbf24;"></div>
     </div>
+
 
     <div class="card">
       <div class="ex-top" style="justify-content:space-between;">
@@ -495,20 +498,39 @@
       localStorage.setItem("varaFitPro90", JSON.stringify(savedData));
     }
 
+       const SHEET_API = "https://script.google.com/macros/s/AKfycbyc9FGIAj05zXXyDL9kK79SRzewJ3ztaPBikQUB4ZXOZ0puar5w9KLC0JH4AXcCzNIv/exec";
+
     function saveWeight() {
-      const val = document.getElementById("weightInput").value;
-      if (!val) return;
-      if (!Array.isArray(savedData.weights)) savedData.weights = [];
-      savedData.weights.unshift(todayStr + ": " + val + " kg");
-      localStorage.setItem("varaFitPro90", JSON.stringify(savedData));
-      document.getElementById("weightInput").value = "";
-      renderWeights();
+      const wt = document.getElementById("weightInput").value;
+      const waist = document.getElementById("waistInput").value;
+      const notes = document.getElementById("noteInput").value;
+      if (!wt && !waist) return;
+
+      document.getElementById("weightHistory").innerText = "Saving to Google Sheet... ⏳";
+      const dStr = new Date().toLocaleDateString("en-GB");
+
+      fetch(SHEET_API, {
+        method: "POST",
+        body: JSON.stringify({ date: dStr, emptyWt: wt, waist: waist, notes: notes })
+      }).then(() => {
+        document.getElementById("weightInput").value = "";
+        document.getElementById("waistInput").value = "";
+        document.getElementById("noteInput").value = "";
+        renderWeights();
+      });
     }
 
     function renderWeights() {
-      const hist = savedData.weights || ["Start: 66.0 kg", "Latest: 64.1 kg"];
-      document.getElementById("weightHistory").innerText = "History: " + hist.slice(0, 5).join("  |  ");
+      document.getElementById("weightHistory").innerText = "Syncing with Google Sheet...";
+      fetch(SHEET_API)
+        .then(r => r.json())
+        .then(hist => {
+          document.getElementById("weightHistory").innerText = hist.length
+            ? "Cloud Logs: " + hist.slice(0, 5).join("  •  ")
+            : "Start: 70.0 kg  •  Latest: 64.1 kg";
+        });
     }
+
 
     let timerInterval;
     function startTimer(sec) {
