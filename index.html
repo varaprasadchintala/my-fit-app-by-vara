@@ -6,88 +6,102 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="VARA PRO" />
-    <link id="appIcon" rel="apple-touch-icon" href="" />
+     <link id="appIcon" rel="apple-touch-icon" href="" />
   <script>
     (function() {
       const c = document.createElement("canvas");
       c.width = 512; c.height = 512;
       const ctx = c.getContext("2d");
 
-      // Dark Royal Gradient Background
+      // 1. Deep Dark Blue-Black Background
       const bg = ctx.createLinearGradient(0, 0, 512, 512);
-      bg.addColorStop(0, "#090d16");
-      bg.addColorStop(1, "#172554");
+      bg.addColorStop(0, "#050811");
+      bg.addColorStop(1, "#1e3a8a");
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, 512, 512);
 
-      // Neon Blue Outer Glow Ring
-      ctx.strokeStyle = "#38bdf8";
-      ctx.lineWidth = 14;
-      ctx.beginPath();
-      ctx.arc(256, 240, 195, 0, Math.PI * 2);
-      ctx.stroke();
+      // 2. Subtle Gold Outer Border
+      ctx.strokeStyle = "rgba(251, 191, 36, 0.5)";
+      ctx.lineWidth = 10;
+      ctx.strokeRect(20, 20, 472, 472);
 
-      // Left & Right Flexed Bicep Muscles (Gold-Amber)
-      ctx.strokeStyle = "#fbbf24";
-      ctx.lineWidth = 24;
-      ctx.lineCap = "round";
-      ctx.lineJoin = "round";
-      // Left Muscle Arm
-      ctx.beginPath();
-      ctx.moveTo(145, 250);
-      ctx.quadraticCurveTo(95, 260, 92, 195);
-      ctx.quadraticCurveTo(92, 155, 130, 150);
-      ctx.stroke();
-      // Left Bicep Peak
-      ctx.fillStyle = "#f59e0b";
-      ctx.beginPath();
-      ctx.arc(122, 212, 24, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Right Muscle Arm
-      ctx.beginPath();
-      ctx.moveTo(367, 250);
-      ctx.quadraticCurveTo(417, 260, 420, 195);
-      ctx.quadraticCurveTo(420, 155, 382, 150);
-      ctx.stroke();
-      // Right Bicep Peak
-      ctx.beginPath();
-      ctx.arc(390, 212, 24, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Big 3D Highlighted "V" Letter in Center
-      const vGrad = ctx.createLinearGradient(160, 130, 350, 340);
+      // 3. Center Bold "V" Letter (3D Gold & Cyan Gradient)
+      const vGrad = ctx.createLinearGradient(160, 120, 350, 320);
       vGrad.addColorStop(0, "#ffffff");
       vGrad.addColorStop(0.5, "#38bdf8");
       vGrad.addColorStop(1, "#fbbf24");
       ctx.fillStyle = vGrad;
       ctx.beginPath();
-      ctx.moveTo(155, 135);
-      ctx.lineTo(212, 135);
-      ctx.lineTo(256, 275);
-      ctx.lineTo(300, 135);
-      ctx.lineTo(357, 135);
-      ctx.lineTo(280, 345);
-      ctx.lineTo(232, 345);
+      ctx.moveTo(155, 145);
+      ctx.lineTo(205, 145);
+      ctx.lineTo(256, 295);
+      ctx.lineTo(307, 145);
+      ctx.lineTo(357, 145);
+      ctx.lineTo(282, 345);
+      ctx.lineTo(230, 345);
       ctx.closePath();
       ctx.fill();
 
-      // Dumbbell Bar & Plates at Bottom
-      ctx.fillStyle = "#38bdf8";
-      ctx.fillRect(145, 382, 222, 14);
-      ctx.fillStyle = "#fbbf24";
-      ctx.fillRect(125, 362, 24, 54);
-      ctx.fillRect(363, 362, 24, 54);
+      // 4. "V" Top Ends Extending into Double Biceps Arms (Left & Right)
+      ctx.strokeStyle = "#fbbf24";
+      ctx.lineWidth = 26;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
 
-      // Brand Text
+      // Left Arm connected to top-left of V
+      ctx.beginPath();
+      ctx.moveTo(175, 160);
+      ctx.quadraticCurveTo(105, 185, 85, 130);
+      ctx.lineTo(108, 88);
+      ctx.stroke();
+      // Left Bicep Peak Bump
+      ctx.fillStyle = "#f59e0b";
+      ctx.beginPath();
+      ctx.arc(122, 148, 22, 0, Math.PI * 2);
+      ctx.fill();
+      // Left Fist
       ctx.fillStyle = "#ffffff";
-      ctx.font = "900 34px -apple-system, Arial, sans-serif";
+      ctx.beginPath();
+      ctx.arc(112, 82, 16, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Right Arm connected to top-right of V
+      ctx.beginPath();
+      ctx.moveTo(337, 160);
+      ctx.quadraticCurveTo(407, 185, 427, 130);
+      ctx.lineTo(404, 88);
+      ctx.stroke();
+      // Right Bicep Peak Bump
+      ctx.fillStyle = "#f59e0b";
+      ctx.beginPath();
+      ctx.arc(390, 148, 22, 0, Math.PI * 2);
+      ctx.fill();
+      // Right Fist
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.arc(400, 82, 16, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 5. Heavy Barbell with Double Plates at the Bottom
+      ctx.fillStyle = "#94a3b8";
+      ctx.fillRect(75, 392, 362, 14); // Rod
+      ctx.fillStyle = "#38bdf8";
+      ctx.fillRect(105, 362, 22, 74); // Left Outer Plate
+      ctx.fillRect(385, 362, 22, 74); // Right Outer Plate
+      ctx.fillStyle = "#fbbf24";
+      ctx.fillRect(133, 352, 26, 94); // Left Inner Big Plate
+      ctx.fillRect(353, 352, 26, 94); // Right Inner Big Plate
+
+      // 6. VARA PRO Title
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "900 32px -apple-system, Arial, sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText("VARA PRO", 256, 468);
+      ctx.fillText("VARA PRO", 256, 476);
 
       document.getElementById("appIcon").href = c.toDataURL("image/png");
     })();
   </script>
+
 
   <title>VARA'S 90D PRO — Varaprasad Chintala</title>
   <style>
