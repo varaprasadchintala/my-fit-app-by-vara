@@ -309,7 +309,28 @@ div:has(> div > #slideTag) {
   margin-top: 10px !important;
   width: 100% !important;
 }
-
+ // Separate banner below image & show full picture on iPhone 15
+    window.addEventListener("DOMContentLoaded", () => {
+      const img = document.getElementById("heroPosterImg");
+      const tag = document.getElementById("slideTag");
+      if (img) {
+        img.style.cssText = "width:100%; height:auto; max-height:520px; object-fit:contain; background:#030712; display:block;";
+      }
+      if (img && tag) {
+        let banner = tag.parentElement;
+        while (banner && banner.parentElement && !banner.parentElement.contains(img)) {
+          banner = banner.parentElement;
+        }
+        if (banner && banner !== img.parentElement) {
+          img.insertAdjacentElement("afterend", banner);
+          banner.style.position = "relative";
+          banner.style.bottom = "auto";
+          banner.style.left = "auto";
+          banner.style.right = "auto";
+          banner.style.marginTop = "10px";
+        }
+      }
+    });
   </style>
 </head>
 <body>
