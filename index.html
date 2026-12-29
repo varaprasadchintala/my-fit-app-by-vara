@@ -35,55 +35,73 @@
     })();
   </script>
 
-  <title>VARA'S 90D PRO — FitPal Pro Edition</title>
+  <title>VARA'S 90D PRO — Dhruva & Bruce Lee Edition</title>
   <style>
     :root {
       --bg: #050811;
-      --card: rgba(17, 25, 45, 0.88);
-      --border: rgba(56, 189, 248, 0.25);
+      --card: rgba(11, 17, 32, 0.82);
+      --border: rgba(56, 189, 248, 0.3);
       --accent: #38bdf8;
       --gold: #fbbf24;
       --green: #10b981;
       --orange: #f97316;
       --text: #f8fafc;
-      --muted: #94a3b8;
+      --muted: #cbd5e1;
     }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
-      background: radial-gradient(circle at top right, #172554 0%, #050811 45%);
+      background-color: #050811;
+      background-image: linear-gradient(180deg, rgba(5, 8, 17, 0.72) 0%, rgba(5, 8, 17, 0.88) 65%, rgba(5, 8, 17, 0.96) 100%),
+                        url('https://unsplash.com');
+      background-size: cover;
+      background-position: center top;
+      background-attachment: fixed;
       color: var(--text);
       padding: 14px 14px 105px;
       min-height: 100vh;
     }
-    .hero {
-      background: linear-gradient(135deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.96));
-      border: 1px solid rgba(251, 191, 36, 0.4);
-      border-radius: 20px;
-      padding: 15px;
+    .bruce-banner {
+      background: linear-gradient(135deg, rgba(20, 26, 46, 0.9), rgba(120, 53, 15, 0.45));
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      border-radius: 16px;
+      padding: 11px 14px;
       margin-bottom: 12px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.45);
+    }
+    .bruce-quote { font-size: 12px; font-style: italic; color: #fef3c7; line-height: 1.45; font-weight: 600; }
+    .bruce-sub {
+      display: flex; justify-content: space-between; align-items: center; margin-top: 6px;
+      font-size: 10.5px; color: var(--gold); font-weight: 800; letter-spacing: 0.5px;
+    }
+    .bg-pick-btn {
+      background: rgba(251, 191, 36, 0.18); border: 1px solid var(--gold); color: var(--gold);
+      padding: 3px 9px; border-radius: 99px; font-size: 10px; font-weight: 800; cursor: pointer;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(17, 25, 45, 0.88), rgba(15, 23, 42, 0.92));
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 20px;
+      padding: 14px 15px;
+      margin-bottom: 12px;
+      backdrop-filter: blur(12px);
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
-    .brand-tag { font-size: 10px; letter-spacing: 1.5px; color: var(--gold); font-weight: 800; text-transform: uppercase; }
+    .brand-tag { font-size: 10px; letter-spacing: 1.4px; color: var(--gold); font-weight: 800; text-transform: uppercase; }
     h1 { font-size: 20px; margin: 3px 0; background: linear-gradient(90deg, #fff, #38bdf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 900; }
     .creator { font-size: 11px; color: var(--muted); }
-    .creator b { color: #e2e8f0; }
-    .ring-box { text-align: center; background: rgba(56, 189, 248, 0.12); border: 1px solid var(--accent); padding: 8px 12px; border-radius: 14px; }
+    .creator b { color: #fff; }
+    .ring-box { text-align: center; background: rgba(56, 189, 248, 0.14); border: 1px solid var(--accent); padding: 8px 12px; border-radius: 14px; }
     .ring-pct { font-size: 18px; font-weight: 900; color: var(--accent); }
     .ring-lbl { font-size: 10px; color: var(--muted); }
 
-    /* FitPal Pro Macro & Burn HUD */
-    .fitpal-hud {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px;
-    }
-    .hud-stat {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 10px 8px; text-align: center;
-    }
-    .hud-val { font-size: 16px; font-weight: 900; color: var(--gold); }
+    .fitpal-hud { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .hud-stat { background: var(--card); backdrop-filter: blur(12px); border: 1px solid var(--border); border-radius: 14px; padding: 10px 8px; text-align: center; }
+    .hud-val { font-size: 15.5px; font-weight: 900; color: var(--gold); }
     .hud-val.burn { color: var(--orange); }
     .hud-val.prot { color: var(--green); }
     .hud-lbl { font-size: 10px; color: var(--muted); font-weight: 700; margin-top: 2px; text-transform: uppercase; }
@@ -92,18 +110,18 @@
 
     .nav-bottom { display: flex; gap: 10px; margin-bottom: 12px; }
     .nav-btn {
-      flex: 1; padding: 12px; background: var(--card); border: 1px solid var(--border);
+      flex: 1; padding: 12px; background: var(--card); backdrop-filter: blur(12px); border: 1px solid var(--border);
       color: var(--muted); border-radius: 14px; font-weight: 700; font-size: 13.5px; cursor: pointer; transition: 0.2s;
     }
     .nav-btn.active {
-      background: linear-gradient(90deg, rgba(56,189,248,0.22), rgba(129,140,248,0.22));
+      background: linear-gradient(90deg, rgba(56,189,248,0.28), rgba(129,140,248,0.28));
       border-color: var(--accent); color: #fff; box-shadow: 0 4px 15px rgba(56, 189, 248, 0.25);
     }
 
     .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px; }
     .tabs::-webkit-scrollbar { display: none; }
     .tab {
-      background: var(--card); border: 1px solid #26334d; color: var(--muted);
+      background: var(--card); backdrop-filter: blur(10px); border: 1px solid #26334d; color: var(--muted);
       padding: 8px 14px; border-radius: 22px; font-size: 12.5px; font-weight: 600; white-space: nowrap; cursor: pointer;
     }
     .tab.active {
@@ -112,19 +130,19 @@
     }
 
     .card {
-      background: var(--card); backdrop-filter: blur(12px); border-radius: 18px;
+      background: var(--card); backdrop-filter: blur(14px); border-radius: 18px;
       padding: 14px; margin-bottom: 12px; border: 1px solid var(--border);
-      box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.45);
     }
     .ex-top { display: flex; align-items: center; gap: 12px; }
     .svg-box {
-      width: 66px; height: 66px; background: #070c18; border: 1px solid rgba(56, 189, 248, 0.4);
+      width: 66px; height: 66px; background: rgba(7, 12, 24, 0.9); border: 1px solid rgba(56, 189, 248, 0.45);
       border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
     .ex-title-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
     .ex-title { font-weight: 800; font-size: 14.5px; color: #fff; }
     .kcal-pill {
-      background: rgba(249, 115, 22, 0.16); color: #fb923c; border: 1px solid rgba(249, 115, 22, 0.4);
+      background: rgba(249, 115, 22, 0.2); color: #fb923c; border: 1px solid rgba(249, 115, 22, 0.45);
       padding: 2px 7px; border-radius: 99px; font-size: 10.5px; font-weight: 800; white-space: nowrap;
     }
     .ex-sub { font-size: 12px; color: #38bdf8; margin-top: 3px; font-weight: 600; }
@@ -132,7 +150,7 @@
 
     .inputs { display: flex; gap: 8px; margin-top: 12px; align-items: center; }
     input[type="text"], input[type="number"] {
-      background: #060a14; border: 1px solid #334155; color: #fff; padding: 9px 10px;
+      background: rgba(6, 10, 20, 0.9); border: 1px solid #334155; color: #fff; padding: 9px 10px;
       border-radius: 10px; width: 88px; font-size: 13.5px; font-weight: 600;
     }
     input:focus { outline: none; border-color: var(--accent); }
@@ -145,15 +163,21 @@
       box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
     }
 
+    .save-sheet-btn {
+      width: 100%; background: linear-gradient(90deg, #10b981, #059669); color: #fff;
+      border: none; padding: 13px; border-radius: 14px; font-weight: 800; font-size: 14px;
+      cursor: pointer; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.35); margin-top: 4px;
+    }
+    .sync-status { text-align: center; font-size: 12px; color: var(--gold); margin-top: 8px; font-weight: 600; }
+
     .timer-bar {
       position: fixed; bottom: 0; left: 0; right: 0;
       background: rgba(5, 8, 17, 0.96); backdrop-filter: blur(15px);
-      border-top: 1px solid rgba(56, 189, 248, 0.3); padding: 12px 16px;
+      border-top: 1px solid rgba(56, 189, 248, 0.35); padding: 12px 16px;
       display: flex; justify-content: space-between; align-items: center; z-index: 99;
     }
     .timer-display { font-size: 24px; font-weight: 900; color: var(--gold); font-variant-numeric: tabular-nums; }
-    .t-btn {
-      background: linear-gradient(90deg, #38bdf8, #2563eb); color: #fff; border: none;
+    .t-btn {      background: linear-gradient(90deg, #38bdf8, #2563eb); color: #fff; border: none;
       padding: 9px 14px; border-radius: 10px; font-weight: 800; margin-left: 6px; cursor: pointer;
     }
     .diet-item { display: flex; align-items: flex-start; gap: 10px; padding: 11px 0; border-bottom: 1px solid #1e293b; font-size: 13px; }
@@ -164,6 +188,18 @@
   </style>
 </head>
 <body>
+
+  <div class="bruce-banner">
+    <div class="bruce-quote">🥋 "I fear not the man who has practiced 10,000 kicks once, but I fear the man who has practiced one kick 10,000 times."</div>
+    <div class="bruce-sub">
+      <span>— BRUCE LEE • DHRUVA / RRR / PEDDI MODE</span>
+      <label class="bg-pick-btn">
+        🖼️ Set RC Photo
+        <input type="file" accept="image/*" style="display:none;" onchange="setCustomBg(this)" />
+      </label>
+    </div>
+  </div>
+
   <div class="hero">
     <div>
       <div class="brand-tag">⚡ VARA FITPAL PRO • 90D TRANSFORMATION</div>
@@ -176,7 +212,6 @@
     </div>
   </div>
 
-  <!-- FitPal Pro Calorie & Protein Tracker HUD -->
   <div class="fitpal-hud">
     <div class="hud-stat">
       <div class="hud-val burn" id="burnedKcalVal">0 kcal</div>
@@ -186,7 +221,7 @@
     <div class="hud-stat">
       <div class="hud-val" id="foodKcalVal">0 / 1650</div>
       <div class="hud-lbl">🍽️ Food Intake</div>
-            <div class="bar-track"><div class="bar-fill" id="foodBar" style="background:#38bdf8;"></div></div>
+      <div class="bar-track"><div class="bar-fill" id="foodBar" style="background:#38bdf8;"></div></div>
     </div>
     <div class="hud-stat">
       <div class="hud-val prot" id="protVal">0 / 130g</div>
@@ -203,6 +238,8 @@
   <div id="workoutSection">
     <div class="tabs" id="dayTabs"></div>
     <div id="workoutList"></div>
+    <button class="save-sheet-btn" onclick="saveSplitToSheet()">☁️ Save Today's Split (Weights & Reps) to Sheet</button>
+    <div id="splitSyncMsg" class="sync-status"></div>
   </div>
 
   <div id="dietSection" style="display:none;">
@@ -211,7 +248,7 @@
       <div class="inputs" style="flex-wrap:wrap;">
         <input type="number" step="0.1" id="weightInput" placeholder="Empty Wt (kg)" />
         <input type="text" id="waistInput" placeholder="Waist (cm)" />
-        <input type="text" id="noteInput" placeholder="Notes" style="width:130px;" />
+        <input type="text" id="noteInput" placeholder="Notes" style="width:120px;" />
         <button class="t-btn" onclick="saveWeight()">Save to Sheet</button>
       </div>
       <div id="weightHistory" class="ex-sub" style="margin-top:10px;color:#fbbf24;"></div>
@@ -223,6 +260,8 @@
         <button class="tab active" id="dietModeBtn" onclick="toggleDietMode()">Non-Veg Day</button>
       </div>
       <div id="dietList" style="margin-top:8px;"></div>
+      <button class="save-sheet-btn" style="margin-top:12px;" onclick="saveDietToSheet()">☁️ Save Today's Diet & Macros to Sheet</button>
+      <div id="dietSyncMsg" class="sync-status"></div>
     </div>
   </div>
 
@@ -241,6 +280,34 @@
   </div>
 
   <script>
+    function applySavedBg() {
+      const savedImg = localStorage.getItem("varaCustomBg");
+      if (savedImg) {
+        document.body.style.backgroundImage = `linear-gradient(180deg, rgba(5, 8, 17, 0.68) 0%, rgba(5, 8, 17, 0.86) 65%, rgba(5, 8, 17, 0.96) 100%), url('${savedImg}')`;
+      }
+    }
+    function setCustomBg(input) {
+      if (!input.files || !input.files) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement("canvas");
+          const maxW = 900;
+          const scale = Math.min(1, maxW / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          const compressed = canvas.toDataURL("image/jpeg", 0.78);
+          localStorage.setItem("varaCustomBg", compressed);
+          applySavedBg();
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(input.files);
+    }
+    applySavedBg();
+
     const icons = {
       incline_press: '<svg width="48" height="48" viewBox="0 0 60 60"><line x1="10" y1="50" x2="42" y2="30" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/><circle cx="38" cy="22" r="5" fill="#fbbf24"/><line x1="34" y1="26" x2="20" y2="40" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="28" y1="28" x2="28" y2="10" stroke="#10b981" stroke-width="3.5"/><rect x="19" y="8" width="18" height="5" rx="2" fill="#fbbf24"/></svg>',
       bench_press: '<svg width="48" height="48" viewBox="0 0 60 60"><line x1="8" y1="42" x2="52" y2="42" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/><circle cx="44" cy="34" r="5" fill="#fbbf24"/><line x1="38" y1="36" x2="14" y2="36" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="28" y1="36" x2="28" y2="14" stroke="#10b981" stroke-width="3.5"/><rect x="16" y="12" width="24" height="5" rx="2" fill="#fbbf24"/></svg>',
@@ -324,8 +391,7 @@
         { text: "8:00 PM: 2 Thin Chapati Dosas + 100g Chicken / 3 Egg Whites + Salad (No Rice)", kcal: 440, prot: 38 },
         { text: "Water: 3.5–4 Liters & Sleep before 10:30 PM", kcal: 0, prot: 0 }
       ],
-      veg: [
-        { text: "5:30 AM: 5 Almonds + Black Coffee / Green Tea (No Sugar)", kcal: 45, prot: 2 },
+      veg: [        { text: "5:30 AM: 5 Almonds + Black Coffee / Green Tea (No Sugar)", kcal: 45, prot: 2 },
         { text: "8:15 AM: 2 Handfuls Sprouts + 1 Glass Milk/Curd + 2 Thin Chapati Dosas", kcal: 420, prot: 24 },
         { text: "1:30 PM: 1 Small Cup Rice + 50g Soya Chunks Curry + Thick Dal + Curd", kcal: 560, prot: 46 },
         { text: "5:00 PM: 1 Carrot + 40g Roasted Chana (Face Glow)", kcal: 170, prot: 9 },
@@ -335,7 +401,7 @@
     };
 
     const SHEET_HOST = "script" + ".google.com";
-    const SHEET_API = "https://script.google.com/macros/s/AKfycbyt7__ha7arvx_eCE3tKnLkuWun3HUpAkelwMpF89NYz9MHxUmGfpBoa8OAa0vieXmB/exec";
+    const SHEET_API = "https://" + SHEET_HOST + "/macros/s/AKfycbyt7__ha7arvx_eCE3tKnLkuWun3HUpAkelwMpF89NYz9MHxUmGfpBoa8OAa0vieXmB/exec";
 
     let currentDay = Object.keys(splits)[0];
     let isVeg = false;
@@ -383,7 +449,7 @@
         const btn = document.createElement("button");
         btn.className = "tab" + (day === currentDay ? " active" : "");
         btn.innerText = day;
-        btn.onclick = () => { currentDay = day; renderTabs(); renderWorkouts(); };
+        btn.onclick = () => { currentDay = day; document.getElementById("splitSyncMsg").innerText = ""; renderTabs(); renderWorkouts(); };
         container.appendChild(btn);
       });
     }
@@ -451,7 +517,7 @@
         const btn = document.createElement("button");
         btn.className = "check-btn" + (isDoneToday ? " done" : "");
         btn.textContent = isDoneToday ? "✓ Done" : "Mark Done";
-        btn.onclick = function() { toggleDone(key, ex); };
+        btn.onclick = function() { toggleDone(key); };
 
         inputs.appendChild(wtInput);
         inputs.appendChild(repInput);
@@ -470,27 +536,55 @@
       localStorage.setItem("varaFitPro90", JSON.stringify(savedData));
     }
 
-    function toggleDone(key, exObj) {
+    function toggleDone(key) {
       if (!savedData[key]) savedData[key] = { wt: "", reps: "", doneDate: "" };
-      const markingDone = savedData[key].doneDate !== todayStr;
-      savedData[key].doneDate = markingDone ? todayStr : "";
+      savedData[key].doneDate = savedData[key].doneDate === todayStr ? "" : todayStr;
       localStorage.setItem("varaFitPro90", JSON.stringify(savedData));
       renderWorkouts();
+    }
 
-      if (markingDone) {
-        const dStr = new Date().toLocaleDateString("en-GB");
-        const wtLog = savedData[key].wt ? `${savedData[key].wt}kg` : "";
-        const repLog = savedData[key].reps ? `${savedData[key].reps} reps` : "";
-        fetch(SHEET_API, {
-          method: "POST",
-          body: JSON.stringify({
-            date: dStr,
-            emptyWt: "",
-            waist: "",
-            notes: `[${currentDay}] ${exObj.name} ${wtLog} ${repLog} (-${exObj.kcal} kcal)`
-          })
-        }).catch(() => {});
+    function saveSplitToSheet() {
+      const list = splits[currentDay];
+      let exerciseRows = [];
+      let totalBurn = 0;
+
+      list.forEach((ex, idx) => {
+        const key = currentDay + "_" + idx;
+        const d = savedData[key] || {};
+        const isDone = d.doneDate === todayStr;
+        if (isDone || d.wt || d.reps) {
+          exerciseRows.push({
+            exercise: ex.name,
+            weight: d.wt || "-",
+            reps: d.reps || "-",
+            kcal: isDone ? (ex.kcal || 40) : 0,
+            status: isDone ? "Done" : "Logged"
+          });
+          if (isDone) totalBurn += (ex.kcal || 40);
+        }
+      });
+
+      if (exerciseRows.length === 0) {
+        document.getElementById("splitSyncMsg").innerText = "⚠️ Enter weight/reps or Mark Done on at least 1 exercise!";
+        return;
       }
+
+      document.getElementById("splitSyncMsg").innerText = "Saving per-exercise Weights & Reps to Sheet... ⏳";
+      const dStr = new Date().toLocaleDateString("en-GB");
+
+      fetch(SHEET_API, {
+        method: "POST",
+        body: JSON.stringify({
+          type: "split",
+          date: dStr,
+          splitDay: currentDay,
+          rows: exerciseRows
+        })
+      }).then(() => {
+        document.getElementById("splitSyncMsg").innerText = `✅ Saved ${exerciseRows.length} exercises (${totalBurn} kcal burned) to Workout_Splits tab!`;
+      }).catch(() => {
+        document.getElementById("splitSyncMsg").innerText = "⚠️ Offline: Saved locally on phone.";
+      });
     }
 
     function switchSection(sec, btn) {
@@ -545,6 +639,45 @@
       updateFitPalStats();
     }
 
+    function saveDietToSheet() {
+      const items = isVeg ? diets.veg : diets.nonveg;
+      let doneMeals = [];
+      let totalKcal = 0;
+      let totalProt = 0;
+
+      items.forEach((m, idx) => {
+        const dKey = "diet_" + todayStr + "_" + isVeg + "_" + idx;
+        if (savedData[dKey]) {          doneMeals.push(m.text.split(":")[0]);
+          totalKcal += m.kcal;
+          totalProt += m.prot;
+        }
+      });
+
+      if (doneMeals.length === 0) {
+        document.getElementById("dietSyncMsg").innerText = "⚠️ Tick at least 1 meal above before saving!";
+        return;
+      }
+
+      document.getElementById("dietSyncMsg").innerText = "Saving Diet & Macros to Sheet... ⏳";
+      const dStr = new Date().toLocaleDateString("en-GB");
+
+      fetch(SHEET_API, {
+        method: "POST",
+        body: JSON.stringify({
+          type: "diet",
+          date: dStr,
+          mode: isVeg ? "Veg" : "Non-Veg",
+          meals: doneMeals.join(", "),
+          totalKcal: totalKcal,
+          totalProt: totalProt
+        })
+      }).then(() => {
+        document.getElementById("dietSyncMsg").innerText = `✅ Saved Diet (${totalKcal} kcal • ${totalProt}g Protein) to Diet_Logs tab!`;
+      }).catch(() => {
+        document.getElementById("dietSyncMsg").innerText = "⚠️ Offline: Saved locally on phone.";
+      });
+    }
+
     function saveWeight() {
       const wt = document.getElementById("weightInput").value;
       const waist = document.getElementById("waistInput").value;
@@ -556,7 +689,7 @@
 
       fetch(SHEET_API, {
         method: "POST",
-        body: JSON.stringify({ date: dStr, emptyWt: wt, waist: waist, notes: notes })
+        body: JSON.stringify({ type: "weight", date: dStr, emptyWt: wt, waist: waist, notes: notes })
       }).then(() => {
         document.getElementById("weightInput").value = "";
         document.getElementById("waistInput").value = "";
@@ -599,4 +732,6 @@
   </script>
 </body>
 </html>
+
+
 
