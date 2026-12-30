@@ -272,11 +272,7 @@
       <div style="background:#060b19; border:1px solid #1e293b; border-radius:12px; padding:12px; margin-bottom:12px;">
         <div style="font-size:11px; color:#94a3b8; font-weight:700;">ACTIVE ACCOUNT</div>
         <div id="activeUserEmail" style="font-size:13.5px; font-weight:800; color:#38bdf8; margin:3px 0 8px;">varaprasad@fitpal.pro</div>
-        <div style="display:flex; gap:6px;">
-          <input type="email" id="loginEmailInput" placeholder="Switch user email..." style="flex:1; width:auto;" />
-          <button type="button" class="t-btn" onclick="loginUser()">Login</button>
-          <button type="button" class="t-btn" style="background:#ef4444;" onclick="logoutUser()">Logout</button>
-        </div>
+               <button type="button" class="t-btn" style="margin:0; width:100%; background:#ef4444; padding:11px; font-size:13.5px;" onclick="logoutUser()">🚪 Logout &amp; Switch Account</button>f
       </div>
 
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px;">
@@ -1068,6 +1064,7 @@
     renderWorkouts();
   </script>
   <script src="fitpal_addons.js"></script>
+   <script src="fitpal_auth.js"></script>
 </body>
 </html>
 
