@@ -256,21 +256,71 @@
 <body>
 
   <!-- Sticky Top Header -->
+  <!-- Sticky Top Header -->
   <div class="top-navbar">
     <div class="nav-inner">
       <div class="nav-logo">
         <div class="logo-badge">💪</div>
-        <span><b>VARA</b> FITPAL PRO</span>
+        <span><b id="navUserTitle">VARA</b> FITPAL PRO</span>
       </div>
       <div class="nav-right">
-        <label class="bg-pick-btn">
-          🖼️ Change Poster
-          <input type="file" accept="image/*" style="display:none;" onchange="setCustomBg(this)" />
-        </label>
-        <div class="avatar-ring">VP</div>
+        <button type="button" class="bg-pick-btn" onclick="toggleProfileModal()">⚙️ Profile &amp; Goals</button>
+        <div class="avatar-ring" id="navAvatar" onclick="toggleProfileModal()" style="cursor:pointer;">VP</div>
       </div>
     </div>
   </div>
+
+  <!-- Profile, Email Login & Custom Goal Settings Modal -->
+  <div id="profileModal" style="display:none; position:fixed; inset:0; background:rgba(2,6,23,0.88); backdrop-filter:blur(10px); z-index:200; padding:16px; overflow-y:auto;">
+    <div style="max-width:460px; margin:20px auto; background:#0f172a; border:1.5px solid #38bdf8; border-radius:18px; padding:18px; color:#f8fafc;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <div style="font-weight:900; font-size:16px; color:#fbbf24;">👤 USER PROFILE &amp; GOAL SETTINGS</div>
+        <button type="button" onclick="toggleProfileModal()" style="background:#1e293b; color:#fff; border:none; padding:6px 11px; border-radius:8px; font-weight:800; cursor:pointer;">✕</button>
+      </div>
+
+      <!-- Active User & Login/Logout -->
+      <div style="background:#060b19; border:1px solid #1e293b; border-radius:12px; padding:12px; margin-bottom:12px;">
+        <div style="font-size:11px; color:#94a3b8; font-weight:700;">ACTIVE ACCOUNT</div>
+        <div id="activeUserEmail" style="font-size:13.5px; font-weight:800; color:#38bdf8; margin:3px 0 8px;">varaprasad@fitpal.pro</div>
+        <div style="display:flex; gap:6px;">
+          <input type="email" id="loginEmailInput" placeholder="Switch user email..." style="flex:1; width:auto;" />
+          <button type="button" class="t-btn" onclick="loginUser()">Login / Switch</button>
+          <button type="button" class="t-btn" style="background:#ef4444;" onclick="logoutUser()">Logout</button>
+        </div>
+      </div>
+
+      <!-- Custom Goals Config -->
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px;">
+        <div>
+          <label style="font-size:11px; color:#94a3b8; font-weight:700;">Display Name</label>
+          <input type="text" id="cfgName" style="width:100%; margin-top:3px;" />
+        </div>
+        <div>
+          <label style="font-size:11px; color:#94a3b8; font-weight:700;">Start → Goal (kg)</label>
+          <input type="text" id="cfgWtRange" placeholder="66kg → 60kg" style="width:100%; margin-top:3px;" />
+        </div>
+        <div>
+          <label style="font-size:11px; color:#94a3b8; font-weight:700;">Daily Food Target (kcal)</label>
+          <input type="number" id="cfgKcal" style="width:100%; margin-top:3px;" />
+        </div>
+        <div>
+          <label style="font-size:11px; color:#94a3b8; font-weight:700;">Daily Protein Goal (g)</label>
+          <input type="number" id="cfgProt" style="width:100%; margin-top:3px;" />
+        </div>
+      </div>
+
+      <!-- Change Poster Option Inside Profile -->
+      <div style="margin-bottom:14px;">
+        <label class="bg-pick-btn" style="display:block; text-align:center; padding:9px; font-size:12px;">
+          🖼️ Change Transformation Poster / Wallpaper
+          <input type="file" accept="image/*" style="display:none;" onchange="setCustomBg(this)" />
+        </label>
+      </div>
+
+      <button type="button" class="save-sheet-btn" onclick="saveUserSettings()">💾 Save Profile &amp; Apply Goals</button>
+    </div>
+  </div>
+
 
   <div class="container">
     <!-- 1. SEPARATE IMAGE BLOCK (Uses your exact hero_bg.png, zero crop on iPhone 15 & Web) -->
@@ -288,7 +338,10 @@
         <div class="s-dot active" onclick="goSlide(0)"></div>
         <div class="s-dot" onclick="goSlide(1)"></div>
         <div class="s-dot" onclick="goSlide(2)"></div>
+        <div class="s-dot" onclick="goSlide(3)"></div>
+        <div class="s-dot" onclick="goSlide(4)"></div>
       </div>
+
     </div>
 
     <!-- Marquee Strip -->
@@ -404,20 +457,146 @@
   </div>
 
   <script>
-    const heroSlides = [
+       const heroSlides = [
       {
         tag: "🥋 BRUCE LEE DISCIPLINE • 10,000 KICKS",
         text: '"I fear not the man who has practiced 10,000 kicks once, but I fear the man who has practiced one kick 10,000 times."'
       },
       {
-        tag: "🔥 DHRUVA / RRR / PEDDI TRANSFORMATION",
-        text: "66kg → 60kg Lean Aesthetic Cut • High Protein (130g/day) + Controlled 3-Second Eccentric Reps."
+        tag: "🏆 ARNOLD SCHWARZENEGGER • MIND-MUSCLE CONNECTION",
+        text: '"The mind is the limit. Put your mind inside the muscle you are working—visualize it growing with every single rep."'
+      },
+      {
+        tag: "👑 RONNIE COLEMAN • 8X MR. OLYMPIA",
+        text: '"Everybody wants to be a bodybuilder, but don\'t nobody wanna lift no heavy-ass weights! Lightweight baby!"'
+      },
+      {
+        tag: "🔥 90-DAY LEAN AESTHETIC CUT",
+        text: "Stay consistent with High Protein + Controlled 3-Second Eccentric Reps for sharp muscle definition."
       },
       {
         tag: "⚡ PROGRESSIVE OVERLOAD RULE",
         text: "Hit the top of your rep range with clean form first, then add +2.5kg next session!"
       }
     ];
+    let slideIdx = 0;
+    function goSlide(i) {
+      slideIdx = i;
+      document.getElementById("slideTag").innerText = heroSlides[i].tag;
+      document.getElementById("slideText").innerText = heroSlides[i].text;
+      document.querySelectorAll(".s-dot").forEach((d, idx) => d.classList.toggle("active", idx === i));
+    }
+    setInterval(() => goSlide((slideIdx + 1) % heroSlides.length), 4500);
+
+    // 1. Multi-User Session & Automatic Data Isolation (Zero changes needed below!)
+    let currentUserEmail = localStorage.getItem("fitpal_active_email") || "varaprasad@fitpal.pro";
+    function getUserStorageKey() { return "varaFitPro90_" + currentUserEmail.toLowerCase(); }
+    function getUserConfigKey() { return "varaFitCfg_" + currentUserEmail.toLowerCase(); }
+
+    // Migrate old Vara data once so nothing is lost
+    if (localStorage.getItem("varaFitPro90") && !localStorage.getItem("varaFitPro90_varaprasad@fitpal.pro")) {
+      localStorage.setItem("varaFitPro90_varaprasad@fitpal.pro", localStorage.getItem("varaFitPro90"));
+    }
+
+    // Intercept localStorage for "varaFitPro90" so every user gets isolated storage automatically
+    const _origGetItem = localStorage.getItem.bind(localStorage);
+    const _origSetItem = localStorage.setItem.bind(localStorage);
+    localStorage.getItem = function(k) {
+      return k === "varaFitPro90" ? _origGetItem(getUserStorageKey()) : _origGetItem(k);
+    };
+    localStorage.setItem = function(k, v) {
+      return k === "varaFitPro90" ? _origSetItem(getUserStorageKey(), v) : _origSetItem(k, v);
+    };
+
+    // Intercept fetch to Google Sheet so every POST/GET automatically tags the active user's email
+    const _origFetch = window.fetch.bind(window);
+    window.fetch = function(url, opts) {
+      if (typeof url === "string" && url.includes("https://google.com")) {
+        if (opts && opts.method === "POST" && opts.body) {
+          try {
+            const parsed = JSON.parse(opts.body);
+            parsed.user = currentUserEmail;
+            opts.body = JSON.stringify(parsed);
+          } catch (e) {}
+        } else if (!opts || !opts.method || opts.method === "GET") {
+          url += (url.includes("?") ? "&" : "?") + "user=" + encodeURIComponent(currentUserEmail);
+        }
+      }
+      return _origFetch(url, opts);
+    };
+
+    let userCfg = JSON.parse(_origGetItem(getUserConfigKey()) || "null") || {
+      name: "Vara",
+      wtRange: "66kg → 60kg",
+      kcalGoal: 1650,
+      protGoal: 130
+    };
+
+    function applyUserProfileUI() {
+      const shortName = userCfg.name.toUpperCase();
+      document.getElementById("navUserTitle").innerText = shortName;
+      document.getElementById("navAvatar").innerText = shortName.slice(0, 2);
+      document.getElementById("activeUserEmail").innerText = currentUserEmail;
+      document.querySelector(".hero-meta h1").innerText = `${shortName}'S 90D PRO`;
+      document.querySelector(".hero-meta .creator").innerHTML = `Built for <b>${userCfg.name}</b> • ${userCfg.wtRange}`;
+      document.getElementById("cfgName").value = userCfg.name;
+      document.getElementById("cfgWtRange").value = userCfg.wtRange;
+      document.getElementById("cfgKcal").value = userCfg.kcalGoal;
+      document.getElementById("cfgProt").value = userCfg.protGoal;
+    }
+
+    function toggleProfileModal() {
+      const m = document.getElementById("profileModal");
+      m.style.display = m.style.display === "block" ? "none" : "block";
+      if (m.style.display === "block") applyUserProfileUI();
+    }
+
+    function saveUserSettings() {
+      userCfg = {
+        name: document.getElementById("cfgName").value.trim() || "Vara",
+        wtRange: document.getElementById("cfgWtRange").value.trim() || "66kg → 60kg",
+        kcalGoal: parseInt(document.getElementById("cfgKcal").value, 10) || 1650,
+        protGoal: parseInt(document.getElementById("cfgProt").value, 10) || 130
+      };
+      _origSetItem(getUserConfigKey(), JSON.stringify(userCfg));
+      applyUserProfileUI();
+      updateFitPalStats();
+      toggleProfileModal();
+    }
+
+    function loginUser() {
+      const em = document.getElementById("loginEmailInput").value.trim().toLowerCase();
+      if (!em || !em.includes("@")) return alert("Enter a valid email address!");
+      currentUserEmail = em;
+      _origSetItem("fitpal_active_email", currentUserEmail);
+      const defaultName = em.split("@")[0].replace(/[^a-zA-Z]/g, "") || "User";
+      userCfg = JSON.parse(_origGetItem(getUserConfigKey()) || "null") || {
+        name: defaultName.charAt(0).toUpperCase() + defaultName.slice(1),
+        wtRange: "75kg → 68kg",
+        kcalGoal: 1800,
+        protGoal: 120
+      };
+      savedData = JSON.parse(localStorage.getItem("varaFitPro90") || "{}");
+      document.getElementById("loginEmailInput").value = "";
+      applyUserProfileUI();
+      renderWorkouts();
+      renderDiet();
+      alert(`Logged in as ${currentUserEmail}! Separate tracking active.`);
+    }
+
+    function logoutUser() {
+      currentUserEmail = "guest@fitpal.pro";
+      _origSetItem("fitpal_active_email", currentUserEmail);
+      userCfg = { name: "Guest", wtRange: "Start → Goal", kcalGoal: 1800, protGoal: 120 };
+      savedData = JSON.parse(localStorage.getItem("varaFitPro90") || "{}");
+      applyUserProfileUI();
+      renderWorkouts();
+      renderDiet();
+    }
+
+    window.addEventListener("DOMContentLoaded", applyUserProfileUI);
+
+   
     let slideIdx = 0;
     function goSlide(i) {
       slideIdx = i;
