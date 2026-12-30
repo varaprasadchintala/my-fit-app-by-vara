@@ -11,35 +11,31 @@
     window.open(url, "_blank", "noopener");
   };
 
-  // High-Detail Adiyogi / Lord Shiva Cosmic Meditation Logo
+  // Raised-Hands Yoga Mudra Emblem
   const SHIVA_YOGA_SVG = `
-    <svg width="84" height="84" viewBox="0 0 140 140" fill="none">
+    <svg width="76" height="76" viewBox="0 0 120 120" fill="none">
       <defs>
-        <radialGradient id="adiAura" cx="50%" cy="48%" r="50%">
-          <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.35"/>
-          <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.22"/>
+        <radialGradient id="yogaGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35"/>
+          <stop offset="70%" stop-color="#fbbf24" stop-opacity="0.15"/>
           <stop offset="100%" stop-color="#040812" stop-opacity="0"/>
         </radialGradient>
-        <linearGradient id="adiBody" x1="70" y1="20" x2="70" y2="120" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#1e293b"/>
-          <stop offset="100%" stop-color="#020617"/>
+        <linearGradient id="yogiGrad" x1="60" y1="16" x2="60" y2="102" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#fbbf24"/>
+          <stop offset="55%" stop-color="#38bdf8"/>
+          <stop offset="100%" stop-color="#10b981"/>
         </linearGradient>
       </defs>
-      <circle cx="70" cy="70" r="64" fill="url(#adiAura)" stroke="rgba(251,191,36,0.45)" stroke-width="1.5"/>
-      <circle cx="70" cy="70" r="56" stroke="rgba(56,189,248,0.25)" stroke-width="1" stroke-dasharray="4 3"/>
-      <path d="M84 26 A9 9 0 1 0 93 35 A7 7 0 1 1 84 26 Z" fill="#fbbf24"/>
-      <path d="M58 29 C58 20 82 20 82 29 Z" fill="url(#adiBody)" stroke="#fbbf24" stroke-width="1.3"/>
-      <path d="M52 38 C46 46 45 58 48 66" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round"/>
-      <path d="M88 38 C94 46 95 58 92 66" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round"/>
-      <path d="M55 32 C55 25 85 25 85 32 L83 54 C81 64 75 68 70 68 C65 68 59 64 57 54 Z" fill="url(#adiBody)" stroke="#38bdf8" stroke-width="1.5"/>
-      <path d="M60 44 Q64 46.5 67 44" stroke="#fbbf24" stroke-width="1.4" stroke-linecap="round" fill="none"/>
-      <path d="M73 44 Q76 46.5 80 44" stroke="#fbbf24" stroke-width="1.4" stroke-linecap="round" fill="none"/>
-      <line x1="64" y1="36" x2="76" y2="36" stroke="#e2e8f0" stroke-width="1.2"/>
-      <line x1="65" y1="38.5" x2="75" y2="38.5" stroke="#e2e8f0" stroke-width="1.2"/>
-      <ellipse cx="70" cy="37.2" rx="1.3" ry="2.2" fill="#ef4444"/>
-      <path d="M32 104 C34 80 50 73 70 73 C90 73 106 80 108 104 Z" fill="url(#adiBody)" stroke="#38bdf8" stroke-width="1.6"/>
-      <path d="M54 75 Q70 92 86 75" stroke="#fbbf24" stroke-width="2" stroke-dasharray="2 2.5" fill="none"/>
-      <line x1="26" y1="106" x2="114" y2="106" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="60" cy="60" r="55" fill="url(#yogaGlow)" stroke="rgba(56,189,248,0.45)" stroke-width="1.5"/>
+      <circle cx="60" cy="21" r="4" fill="#fbbf24"/>
+      <line x1="60" y1="10" x2="60" y2="14" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="48" y1="14" x2="51" y2="17" stroke="#fbbf24" stroke-width="1.6" stroke-linecap="round"/>
+      <line x1="72" y1="14" x2="69" y2="17" stroke="#fbbf24" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M51 54 C42 42 46 28 60 21 C74 28 78 42 69 54" stroke="url(#yogiGrad)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <circle cx="60" cy="43" r="6.5" fill="#fbbf24"/>
+      <path d="M51 54 L69 54 L66 76 L54 76 Z" fill="url(#yogiGrad)"/>
+      <path d="M35 86 C35 78 48 76 60 76 C72 76 85 78 85 86 C85 93 72 95 60 95 C48 95 35 93 35 86 Z" fill="url(#yogiGrad)"/>
+      <path d="M43 85 Q60 91 77 85" stroke="#040812" stroke-width="2.2" stroke-linecap="round" fill="none"/>
     </svg>`;
 
   navBottom.style.gridTemplateColumns = "repeat(2, 1fr)";
@@ -47,7 +43,7 @@
   yogaBtn.type = "button";
   yogaBtn.className = "nav-btn";
   yogaBtn.id = "rishiYogaTabBtn";
-  yogaBtn.innerHTML = "🔱 Kayakalpa";
+  yogaBtn.innerHTML = "🧘‍♂️ YogaSutra";
   yogaBtn.onclick = function() {
     document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
     yogaBtn.classList.add("active");
@@ -154,14 +150,14 @@
     },
     {
       cat: "Inner Power & Focus (ఓంకార ధ్యాన శక్తి)",
-      grantha: "📜 మూల గ్రంథం: భగవద్గీత (ధ్యాన యోగం - 6.19)",      quote: "“యథా దీపో నివాతస్థో నేంగతే సోపమా స్మృతా” — గాలి లేని చోట దీపం కదలకుండా వెలిగినట్లు, ధ్యానంలో మనస్సు స్థిరంగా ఉంటుంది.",
+      grantha: "📜 మూల గ్రంథం: భగవద్గీత (ధ్యాన యోగం - 6.19)",
+      quote: "“యథా దీపో నివాతస్థో నేంగతే సోపమా స్మృతా” — గాలి లేని చోట దీపం కదలకుండా వెలిగినట్లు, ధ్యానంలో మనస్సు స్థిరంగా ఉంటుంది.",
       title: "3. ఓంకార ధ్యానం & త్రాటక సాధన (Eye & Mind Power)",
       time: "7 నిమిషాలు • కంటి చూపు & మానసిక బలం",
       telugu: "ప్రయోజనాలు: మొబైల్/ల్యాప్‌టాప్ వాడకం వల్ల వచ్చే కళ్ల అలసట తగ్గి, ఏకాగ్రత మరియు జ్ఞాపకశక్తి పెరుగుతాయి.\n\nచేసే విధానం:\n• కళ్లు మూసుకుని 11 సార్లు దీర్ఘంగా 'ఓం' కారం జపిస్తూ శ్వాసపై దృష్టి పెట్టండి.",
       yt: "Om meditation and Trataka eye exercise benefits"
     }
   );
-
   const yogaSection = document.createElement("div");
   yogaSection.id = "rishiYogaSection";
   yogaSection.style.display = "none";
@@ -170,8 +166,8 @@
       <div style="display:flex; align-items:center; gap:14px;">
         <div style="flex-shrink:0;">${SHIVA_YOGA_SVG}</div>
         <div>
-          <div style="font-size:10px; font-weight:900; letter-spacing:1.6px; color:#38bdf8;">ANCIENT VEDIC LONGEVITY</div>
-          <div style="font-size:22px; font-weight:900; letter-spacing:0.6px; color:#fff;">KAYA<span style="color:#fbbf24;">KALPA</span></div>
+          <div style="font-size:10px; font-weight:900; letter-spacing:1.6px; color:#38bdf8;">HOLISTIC BODY &amp; MIND</div>
+          <div style="font-size:22px; font-weight:900; letter-spacing:0.6px; color:#fff;">YOGA<span style="color:#fbbf24;">SUTRA</span></div>
           <div style="font-size:11.5px; color:#cbd5e1; margin-top:2px;">తెలుగు యోగా • ప్రాణాయామం • Anti-Aging</div>
         </div>
       </div>
@@ -277,7 +273,4 @@
         inputsEl.insertBefore(dBtn, inputsEl.querySelector(".check-btn"));
       }
     });
-  };
-  window.renderWorkouts();
-})();
 
