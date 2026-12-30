@@ -233,6 +233,11 @@
       barsEl.appendChild(col);
     });
   };
-
+// Auto-read real-time steps passed from iPhone Apple Health Shortcut
+  const urlParams = new URLSearchParams(window.location.search);
+  if (urlParams.has("healthSteps")) {
+    const hs = parseInt(urlParams.get("healthSteps"), 10);
+    if (!isNaN(hs) && hs >= 0) window.updateSaSteps(hs);
+  }
   window.renderSaDashboard();
 })();
