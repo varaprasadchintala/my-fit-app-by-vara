@@ -75,39 +75,31 @@
       padding: 5px 11px; border-radius: 99px; font-size: 11px; font-weight: 800; cursor: pointer;
     }
     .avatar-ring {
-      width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--gold);
+      width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--gold);
       background: linear-gradient(135deg, #1e3a8a, #0f172a); display: flex; align-items: center;
-      justify-content: center; font-weight: 900; font-size: 11px; color: var(--gold);
+      justify-content: center; font-weight: 900; font-size: 12px; color: var(--gold); cursor: pointer;
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.35);
     }
 
     .container { max-width: 1160px; margin: 12px auto 0; padding: 0 12px; }
 
-    /* 1. SEPARATE HERO IMAGE CARD (Full Picture on Web & iPhone 15 — Zero Text Overlay!) */
+    /* Hero Poster Card */
     .hero-banner-card {
-      border-radius: 18px;
-      overflow: hidden;
+      border-radius: 18px; overflow: hidden;
       border: 1.5px solid rgba(56, 189, 248, 0.45);
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
-      margin-bottom: 10px;
-      background: #030712;
+      margin-bottom: 10px; background: #030712;
     }
     .hero-poster-img {
-      width: 100%;
-      height: auto;
-      max-height: 460px;
-      object-fit: contain;
-      display: block;
-      margin: 0 auto;
-      background: #030712;
+      width: 100%; height: auto; max-height: 460px;
+      object-fit: contain; display: block; margin: 0 auto; background: #030712;
     }
 
-    /* 2. SEPARATE QUOTE BANNER CARD (Below Image on Both Web & Mobile) */
+    /* Quote Banner Card */
     .carousel-box {
       background: linear-gradient(90deg, rgba(12, 24, 48, 0.96), rgba(23, 37, 84, 0.92));
       border: 1px solid rgba(251, 191, 36, 0.55);
-      border-radius: 14px;
-      padding: 11px 15px;
-      margin-bottom: 10px;
+      border-radius: 14px; padding: 11px 15px; margin-bottom: 10px;
       display: flex; justify-content: space-between; align-items: center; gap: 12px;
     }
     .slide-tag { font-size: 10px; font-weight: 900; color: var(--gold); letter-spacing: 1px; text-transform: uppercase; }
@@ -151,7 +143,7 @@
     .bar-track { height: 5px; background: #0f172a; border-radius: 99px; overflow: hidden; margin-top: 6px; }
     .bar-fill { height: 100%; background: var(--green); width: 0%; transition: width 0.3s; }
 
-    /* Fastrack / iPhone Step Counter + Bluetooth + Excel Sync Card */
+    /* Fastrack / iPhone Step Counter */
     .steps-card {
       background: linear-gradient(90deg, rgba(12, 20, 38, 0.96), rgba(15, 36, 62, 0.92));
       border: 1px solid rgba(16, 185, 129, 0.45);
@@ -166,14 +158,14 @@
     .step-chip.bt { background: rgba(56, 189, 248, 0.16); border-color: #38bdf8; color: #7dd3fc; }
     .step-chip.save { background: linear-gradient(90deg, #10b981, #059669); border: none; color: #fff; }
 
-    /* Section Switcher */
-    .nav-bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    /* 3-Column Section Switcher (Workout | Diet & Food Scan | BMI & Diet Advisor) */
+    .nav-bottom { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
     .nav-btn {
-      padding: 11px; background: var(--card); border: 1px solid var(--border);
-      color: var(--muted); border-radius: 13px; font-weight: 800; font-size: 13px; cursor: pointer;
+      padding: 10px 6px; background: var(--card); border: 1px solid var(--border);
+      color: var(--muted); border-radius: 13px; font-weight: 800; font-size: 12px; cursor: pointer; text-align: center;
     }
     .nav-btn.active {
-      background: linear-gradient(90deg, rgba(14, 116, 144, 0.6), rgba(30, 58, 138, 0.6));
+      background: linear-gradient(90deg, rgba(14, 116, 144, 0.65), rgba(30, 58, 138, 0.65));
       border: 1.5px solid var(--accent); color: #fff; box-shadow: 0 0 18px rgba(56, 189, 248, 0.3);
     }
 
@@ -188,7 +180,7 @@
       background: linear-gradient(90deg, #38bdf8, #2563eb); color: #fff; font-weight: 800; border: none;
     }
 
-    /* Responsive 2-Column Web / 1-Column Mobile Grid */
+    /* Responsive Grid */
     .workout-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 14px; }
     @media (max-width: 768px) {
       .workout-grid { grid-template-columns: 1fr; }
@@ -199,7 +191,8 @@
 
     .card {
       background: var(--card); border-radius: 16px;
-      padding: 14px 15px; border: 1px solid var(--border);      box-shadow: 0 6px 20px rgba(0,0,0,0.45);
+      padding: 14px 15px; border: 1px solid var(--border);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.45);
     }
     .ex-top { display: flex; align-items: center; gap: 12px; }
     .svg-box {
@@ -216,7 +209,7 @@
     .ex-tip { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
     .inputs { display: flex; gap: 8px; margin-top: 11px; align-items: center; }
-    input[type="text"], input[type="number"] {
+    input[type="text"], input[type="number"], input[type="email"] {
       background: #050914; border: 1px solid #334155; color: #fff; padding: 8px 10px;
       border-radius: 10px; width: 88px; font-size: 13px; font-weight: 700;
     }
@@ -255,8 +248,7 @@
 </head>
 <body>
 
-  <!-- Sticky Top Header -->
-  <!-- Sticky Top Header -->
+  <!-- Sticky Top Header (Clean: Click VP Avatar to open Profile & Goals) -->
   <div class="top-navbar">
     <div class="nav-inner">
       <div class="nav-logo">
@@ -264,8 +256,7 @@
         <span><b id="navUserTitle">VARA</b> FITPAL PRO</span>
       </div>
       <div class="nav-right">
-        <button type="button" class="bg-pick-btn" onclick="toggleProfileModal()">⚙️ Profile &amp; Goals</button>
-        <div class="avatar-ring" id="navAvatar" onclick="toggleProfileModal()" style="cursor:pointer;">VP</div>
+        <div class="avatar-ring" id="navAvatar" onclick="toggleProfileModal()" style="cursor:pointer;" title="Profile & Goals">VP</div>
       </div>
     </div>
   </div>
@@ -274,22 +265,20 @@
   <div id="profileModal" style="display:none; position:fixed; inset:0; background:rgba(2,6,23,0.88); backdrop-filter:blur(10px); z-index:200; padding:16px; overflow-y:auto;">
     <div style="max-width:460px; margin:20px auto; background:#0f172a; border:1.5px solid #38bdf8; border-radius:18px; padding:18px; color:#f8fafc;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <div style="font-weight:900; font-size:16px; color:#fbbf24;">👤 USER PROFILE &amp; GOAL SETTINGS</div>
+        <div style="font-weight:900; font-size:16px; color:#fbbf24;">👤 PROFILE &amp; GOAL SETTINGS</div>
         <button type="button" onclick="toggleProfileModal()" style="background:#1e293b; color:#fff; border:none; padding:6px 11px; border-radius:8px; font-weight:800; cursor:pointer;">✕</button>
       </div>
 
-      <!-- Active User & Login/Logout -->
       <div style="background:#060b19; border:1px solid #1e293b; border-radius:12px; padding:12px; margin-bottom:12px;">
         <div style="font-size:11px; color:#94a3b8; font-weight:700;">ACTIVE ACCOUNT</div>
         <div id="activeUserEmail" style="font-size:13.5px; font-weight:800; color:#38bdf8; margin:3px 0 8px;">varaprasad@fitpal.pro</div>
         <div style="display:flex; gap:6px;">
           <input type="email" id="loginEmailInput" placeholder="Switch user email..." style="flex:1; width:auto;" />
-          <button type="button" class="t-btn" onclick="loginUser()">Login / Switch</button>
+          <button type="button" class="t-btn" onclick="loginUser()">Login</button>
           <button type="button" class="t-btn" style="background:#ef4444;" onclick="logoutUser()">Logout</button>
         </div>
       </div>
 
-      <!-- Custom Goals Config -->
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px;">
         <div>
           <label style="font-size:11px; color:#94a3b8; font-weight:700;">Display Name</label>
@@ -309,7 +298,6 @@
         </div>
       </div>
 
-      <!-- Change Poster Option Inside Profile -->
       <div style="margin-bottom:14px;">
         <label class="bg-pick-btn" style="display:block; text-align:center; padding:9px; font-size:12px;">
           🖼️ Change Transformation Poster / Wallpaper
@@ -321,14 +309,11 @@
     </div>
   </div>
 
-
   <div class="container">
-    <!-- 1. SEPARATE IMAGE BLOCK (Uses your exact hero_bg.png, zero crop on iPhone 15 & Web) -->
     <div class="hero-banner-card">
       <img id="heroPosterImg" class="hero-poster-img" src="hero_bg.png" alt="Vara Transformation Poster" />
     </div>
 
-    <!-- 2. SEPARATE QUOTE / RULE BANNER BLOCK -->
     <div class="carousel-box">
       <div>
         <div class="slide-tag" id="slideTag">🥋 BRUCE LEE DISCIPLINE • 10,000 KICKS</div>
@@ -341,17 +326,14 @@
         <div class="s-dot" onclick="goSlide(3)"></div>
         <div class="s-dot" onclick="goSlide(4)"></div>
       </div>
-
     </div>
 
-    <!-- Marquee Strip -->
     <div class="ticker-strip">
       <div class="ticker-move">
         ⚡ VARA'S 90D PRO TRANSFORMATION (66KG → 60KG) &nbsp;•&nbsp; 🔥 DAILY PROTEIN TARGET: 130G &nbsp;•&nbsp; ⌚ FASTRACK WATCH STEPS + CALORIE BURN SYNC &nbsp;•&nbsp; ☁️ LIVE GOOGLE SHEETS CLOUD SYNC &nbsp;•&nbsp; ⚡ VARA'S 90D PRO TRANSFORMATION (66KG → 60KG) &nbsp;•&nbsp;
       </div>
     </div>
 
-    <!-- Transformation Meta Card -->
     <div class="hero-meta">
       <div>
         <div class="brand-tag">⚡ VARA FITPAL PRO • 90D TRANSFORMATION</div>
@@ -364,7 +346,6 @@
       </div>
     </div>
 
-    <!-- 3-Column FitPal Pro HUD -->
     <div class="fitpal-hud">
       <div class="hud-stat">
         <div class="hud-val burn" id="burnedKcalVal">0 kcal</div>
@@ -383,19 +364,17 @@
       </div>
     </div>
 
-    <!-- FASTRACK SMART WATCH / IPHONE STEPS + BLUETOOTH + SHEET SYNC -->
     <div class="steps-card">
       <div>
         <div class="brand-tag">⌚ FASTRACK SMART / IPHONE STEPS SYNC</div>
         <div style="font-size:15px;font-weight:900;color:#fff;margin-top:2px;">
           <span id="stepsDisplay">0</span> steps <span style="color:#10b981;font-size:12.5px;">(🔥 +<span id="stepKcalDisplay">0</span> kcal)</span>
         </div>
-        <div id="btStatus" style="font-size:11px;color:#94a3b8;margin-top:2px;">Enter Fastrack/iPhone steps & save to Google Sheet</div>
+        <div id="btStatus" style="font-size:11px;color:#94a3b8;margin-top:2px;">Enter Fastrack/iPhone steps &amp; save to Google Sheet</div>
       </div>
       <div class="step-controls">
         <input type="number" id="stepsInput" placeholder="Steps..." style="width:92px;" onchange="setSteps(this.value)" />
-        <button type="button" class="step-chip" onclick="addSteps(2000)">+2k</button>
-        <button type="button" class="step-chip" onclick="addSteps(5000)">+5k</button>
+        <button type="button" class="step-chip" onclick="addSteps(2000)">+2k</button>        <button type="button" class="step-chip" onclick="addSteps(5000)">+5k</button>
         <button type="button" class="step-chip bt" onclick="connectFastrackBT()">🔵 BT Watch</button>
         <button type="button" class="step-chip save" onclick="saveStepsToSheet()">☁️ Save Sheet</button>
       </div>
@@ -403,15 +382,15 @@
 
     <!-- Section Switcher -->
     <div class="nav-bottom">
-      <button type="button" class="nav-btn active" onclick="switchSection('workout', this)">🏋️ 3D Workout & Burn</button>
-      <button type="button" class="nav-btn" onclick="switchSection('diet', this)">🥗 FitPal Diet & Weight</button>
+      <button type="button" class="nav-btn active" onclick="switchSection('workout', this)">🏋️ 3D Workout &amp; Burn</button>
+      <button type="button" class="nav-btn" onclick="switchSection('diet', this)">🥗 FitPal Diet &amp; Weight</button>
     </div>
 
     <!-- Workout Section -->
     <div id="workoutSection">
       <div class="tabs" id="dayTabs"></div>
       <div class="workout-grid" id="workoutList"></div>
-      <button type="button" class="save-sheet-btn" onclick="saveSplitToSheet()">☁️ Save Today's Split (Weights & Reps) to Sheet</button>
+      <button type="button" class="save-sheet-btn" onclick="saveSplitToSheet()">☁️ Save Today's Split (Weights &amp; Reps) to Sheet</button>
       <div id="splitSyncMsg" class="sync-status"></div>
     </div>
 
@@ -430,11 +409,11 @@
 
       <div class="card">
         <div class="ex-top" style="justify-content:space-between;">
-          <span class="ex-title">Daily Fuel & Macro Checklist</span>
+          <span class="ex-title">Daily Fuel &amp; Macro Checklist</span>
           <button type="button" class="tab active" id="dietModeBtn" onclick="toggleDietMode()">Non-Veg Day</button>
         </div>
         <div id="dietList" style="margin-top:8px;"></div>
-        <button type="button" class="save-sheet-btn" style="margin-top:12px;" onclick="saveDietToSheet()">☁️ Save Today's Diet & Macros to Sheet</button>
+        <button type="button" class="save-sheet-btn" style="margin-top:12px;" onclick="saveDietToSheet()">☁️ Save Today's Diet &amp; Macros to Sheet</button>
         <div id="dietSyncMsg" class="sync-status"></div>
       </div>
     </div>
@@ -451,13 +430,14 @@
       </div>
       <div>
         <button type="button" class="t-btn" onclick="startTimer(60)">60s</button>
-        <button type="button" class="t-btn" onclick="startTimer(90)">90s</button>        <button type="button" class="t-btn" style="background:#ef4444;" onclick="resetTimer()">Stop</button>
+        <button type="button" class="t-btn" onclick="startTimer(90)">90s</button>
+        <button type="button" class="t-btn" style="background:#ef4444;" onclick="resetTimer()">Stop</button>
       </div>
     </div>
   </div>
 
   <script>
-       const heroSlides = [
+    const heroSlides = [
       {
         tag: "🥋 BRUCE LEE DISCIPLINE • 10,000 KICKS",
         text: '"I fear not the man who has practiced 10,000 kicks once, but I fear the man who has practiced one kick 10,000 times."'
@@ -488,17 +468,15 @@
     }
     setInterval(() => goSlide((slideIdx + 1) % heroSlides.length), 4500);
 
-    // 1. Multi-User Session & Automatic Data Isolation (Zero changes needed below!)
+    // Multi-User Session & Automatic Data Isolation
     let currentUserEmail = localStorage.getItem("fitpal_active_email") || "varaprasad@fitpal.pro";
     function getUserStorageKey() { return "varaFitPro90_" + currentUserEmail.toLowerCase(); }
     function getUserConfigKey() { return "varaFitCfg_" + currentUserEmail.toLowerCase(); }
 
-    // Migrate old Vara data once so nothing is lost
     if (localStorage.getItem("varaFitPro90") && !localStorage.getItem("varaFitPro90_varaprasad@fitpal.pro")) {
       localStorage.setItem("varaFitPro90_varaprasad@fitpal.pro", localStorage.getItem("varaFitPro90"));
     }
 
-    // Intercept localStorage for "varaFitPro90" so every user gets isolated storage automatically
     const _origGetItem = localStorage.getItem.bind(localStorage);
     const _origSetItem = localStorage.setItem.bind(localStorage);
     localStorage.getItem = function(k) {
@@ -508,10 +486,9 @@
       return k === "varaFitPro90" ? _origSetItem(getUserStorageKey(), v) : _origSetItem(k, v);
     };
 
-    // Intercept fetch to Google Sheet so every POST/GET automatically tags the active user's email
     const _origFetch = window.fetch.bind(window);
     window.fetch = function(url, opts) {
-      if (typeof url === "string" && url.includes("https://google.com")) {
+      if (typeof url === "string" && url.includes("script" + ".google.com")) {
         if (opts && opts.method === "POST" && opts.body) {
           try {
             const parsed = JSON.parse(opts.body);
@@ -594,18 +571,6 @@
       renderDiet();
     }
 
-    window.addEventListener("DOMContentLoaded", applyUserProfileUI);
-
-   
-    let slideIdx = 0;
-    function goSlide(i) {
-      slideIdx = i;
-      document.getElementById("slideTag").innerText = heroSlides[i].tag;
-      document.getElementById("slideText").innerText = heroSlides[i].text;
-      document.querySelectorAll(".s-dot").forEach((d, idx) => d.classList.toggle("active", idx === i));
-    }
-    setInterval(() => goSlide((slideIdx + 1) % heroSlides.length), 4500);
-
     function setCustomBg(input) {
       if (!input.files || !input.files[0]) return;
       const reader = new FileReader();
@@ -619,15 +584,14 @@
           canvas.height = img.height * scale;
           canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
           const compressed = canvas.toDataURL("image/jpeg", 0.85);
-          localStorage.setItem("varaPosterImg", compressed);
+          _origSetItem("varaPosterImg", compressed);
           document.getElementById("heroPosterImg").src = compressed;
         };
         img.src = e.target.result;
       };
       reader.readAsDataURL(input.files[0]);
     }
-    const savedPoster = localStorage.getItem("varaPosterImg");
-    if (savedPoster) document.getElementById("heroPosterImg").src = savedPoster;
+    const savedPoster = _origGetItem("varaPosterImg");    if (savedPoster) document.getElementById("heroPosterImg").src = savedPoster;
 
     const icons = {
       incline_press: '<svg width="46" height="46" viewBox="0 0 60 60"><line x1="10" y1="50" x2="42" y2="30" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/><circle cx="38" cy="22" r="5" fill="#fbbf24"/><line x1="34" y1="26" x2="20" y2="40" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="28" y1="28" x2="28" y2="10" stroke="#10b981" stroke-width="3.5"/><rect x="19" y="8" width="18" height="5" rx="2" fill="#fbbf24"/></svg>',
@@ -652,7 +616,8 @@
     };
 
     const splits = {
-      "Mon: Push 1": [        { ic: "incline_press", kcal: 55, name: "Incline DB Press", target: "4 sets × 8–10 (22.5 kg)", tip: "3s slow down • Upper chest lift" },
+      "Mon: Push 1": [
+        { ic: "incline_press", kcal: 55, name: "Incline DB Press", target: "4 sets × 8–10 (22.5 kg)", tip: "3s slow down • Upper chest lift" },
         { ic: "bench_press", kcal: 45, name: "Decline Press / Chest Dips", target: "3 sets × 10–12", tip: "1s pause bottom • Lower chest" },
         { ic: "cable_fly", kcal: 35, name: "High-to-Low Cable Fly", target: "3 sets × 12–15 + Drop Set", tip: "Cross hands 2s squeeze • Center cut" },
         { ic: "shoulder_press", kcal: 45, name: "Seated DB Shoulder Press", target: "3 sets × 8–10", tip: "Full range • Front & overall delts" },
@@ -669,8 +634,7 @@
         { ic: "bicep_curl", kcal: 40, name: "Barbell Curls + Hammer Curls", target: "3 sets × 10–12 each", tip: "No swinging • Drop set last set" },
         { ic: "cardio", kcal: 135, name: "20m Incline Treadmill Walk", target: "Incline 8–10 | Speed 5.0–5.2", tip: "No holding handles • Belly burn" }
       ],
-      "Wed: Legs 1": [
-        { ic: "squat", kcal: 75, name: "Barbell Back Squats", target: "4 sets × 8–10 (60 kg target)", tip: "Parallel depth • Tight core" },
+      "Wed: Legs 1": [        { ic: "squat", kcal: 75, name: "Barbell Back Squats", target: "4 sets × 8–10 (60 kg target)", tip: "Parallel depth • Tight core" },
         { ic: "leg_press", kcal: 65, name: "45° Leg Press (High Foot)", target: "3 sets × 10–12 (100 kg+)", tip: "Feet high on plate • Glutes & quads" },
         { ic: "rdl", kcal: 55, name: "Dumbbell RDL (Glutes)", target: "3 sets × 10–12 (15 kg each)", tip: "Hinge hips back • Flat back" },
         { ic: "leg_ext", kcal: 45, name: "Leg Extension + Leg Curl", target: "3 sets × 12–15 each", tip: "1s squeeze top • Full leg shape" },
@@ -724,7 +688,7 @@
     const SHEET_HOST = "script" + ".google.com";
     const SHEET_API = "https://" + SHEET_HOST + "/macros/s/AKfycbyt7__ha7arvx_eCE3tKnLkuWun3HUpAkelwMpF89NYz9MHxUmGfpBoa8OAa0vieXmB/exec";
 
-    let currentDay = Object.keys(splits)[0];
+    let currentDay = Object.keys(splits).at(0);
     let isVeg = false;
     let savedData = JSON.parse(localStorage.getItem("varaFitPro90") || "{}");
     const todayStr = new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short" });
@@ -753,7 +717,7 @@
         status.textContent = "Scanning for Fastrack Smart Watch... ⏳";
         const device = await navigator.bluetooth.requestDevice({
           acceptAllDevices: true,
-          optionalServices: ["heart_rate", "battery_service", "fitness_machine"]
+          optionalServices: new Array("heart_rate", "battery_service", "fitness_machine")
         });
         status.textContent = `✅ Connected to ${device.name || "Fastrack Watch"}! Sync steps & Save Sheet.`;
       } catch (e) {
@@ -770,12 +734,7 @@
 
       fetch(SHEET_API, {
         method: "POST",
-        body: JSON.stringify({
-          type: "steps",
-          date: dStr,
-          steps: steps,
-          kcal: stepKcal
-        })
+        body: JSON.stringify({ type: "steps", date: dStr, steps: steps, kcal: stepKcal })
       }).then(() => {
         status.textContent = `✅ Saved ${steps.toLocaleString()} steps (${stepKcal} kcal) to Google Sheet!`;
       }).catch(() => {
@@ -803,13 +762,15 @@
       document.getElementById("stepKcalDisplay").innerText = stepKcal;
       document.getElementById("stepsInput").value = steps || "";
 
-      const pct = Math.round((done / list.length) * 100);      document.getElementById("progPct").innerText = pct + "%";
+      const pct = Math.round((done / list.length) * 100);
+      document.getElementById("progPct").innerText = pct + "%";
       document.getElementById("burnedKcalVal").innerText = totalBurned + " kcal";
       document.getElementById("burnBar").style.width = Math.min(100, Math.round((totalBurned / 700) * 100)) + "%";
 
       const items = isVeg ? diets.veg : diets.nonveg;
-      let foodKcal = 0;
-      let foodProt = 0;
+      const extra = JSON.parse(_origGetItem("extraFood_" + todayStr) || '{"kcal":0,"prot":0}');
+      let foodKcal = extra.kcal || 0;
+      let foodProt = extra.prot || 0;
       items.forEach((m, idx) => {
         const dKey = "diet_" + todayStr + "_" + isVeg + "_" + idx;
         if (savedData[dKey]) {
@@ -817,10 +778,13 @@
           foodProt += m.prot;
         }
       });
-      document.getElementById("foodKcalVal").innerText = `${foodKcal} / 1650`;
-      document.getElementById("foodBar").style.width = Math.min(100, Math.round((foodKcal / 1650) * 100)) + "%";
-      document.getElementById("protVal").innerText = `${foodProt} / 130g`;
-      document.getElementById("protBar").style.width = Math.min(100, Math.round((foodProt / 130) * 100)) + "%";
+
+      const targetKcal = (userCfg && userCfg.kcalGoal) ? userCfg.kcalGoal : 1650;
+      const targetProt = (userCfg && userCfg.protGoal) ? userCfg.protGoal : 130;
+      document.getElementById("foodKcalVal").innerText = `${foodKcal} / ${targetKcal}`;
+      document.getElementById("foodBar").style.width = Math.min(100, Math.round((foodKcal / targetKcal) * 100)) + "%";
+      document.getElementById("protVal").innerText = `${foodProt} / ${targetProt}g`;
+      document.getElementById("protBar").style.width = Math.min(100, Math.round((foodProt / targetProt) * 100)) + "%";
     }
 
     function renderTabs() {
@@ -842,9 +806,7 @@
       splits[currentDay].forEach(function(ex, idx) {
         const key = currentDay + "_" + idx;
         const itemData = savedData[key] || { wt: "", reps: "", doneDate: "" };
-        const isDoneToday = itemData.doneDate === todayStr;
-
-        const card = document.createElement("div");
+        const isDoneToday = itemData.doneDate === todayStr;        const card = document.createElement("div");
         card.className = "card";
 
         const top = document.createElement("div");
@@ -928,7 +890,7 @@
 
     function saveSplitToSheet() {
       const list = splits[currentDay];
-      let exerciseRows = [];
+      let exerciseRows = new Array();
       let totalBurn = 0;
 
       list.forEach((ex, idx) => {
@@ -957,12 +919,7 @@
 
       fetch(SHEET_API, {
         method: "POST",
-        body: JSON.stringify({
-          type: "split",
-          date: dStr,
-          splitDay: currentDay,
-          rows: exerciseRows
-        })
+        body: JSON.stringify({ type: "split", date: dStr, splitDay: currentDay, rows: exerciseRows })
       }).then(() => {
         document.getElementById("splitSyncMsg").innerText = `✅ Saved ${exerciseRows.length} exercises (${totalBurn} kcal burned) to Workout_Splits tab!`;
       }).catch(() => {
@@ -975,6 +932,8 @@
       btn.classList.add("active");
       document.getElementById("workoutSection").style.display = sec === "workout" ? "block" : "none";
       document.getElementById("dietSection").style.display = sec === "diet" ? "block" : "none";
+      const smartSec = document.getElementById("smartToolsSection");
+      if (smartSec) smartSec.style.display = "none";
       if (sec === "diet") { renderDiet(); renderWeights(); }
     }
 
@@ -1024,14 +983,14 @@
 
     function saveDietToSheet() {
       const items = isVeg ? diets.veg : diets.nonveg;
-      let doneMeals = [];
+      let doneMeals = new Array();
       let totalKcal = 0;
       let totalProt = 0;
 
       items.forEach((m, idx) => {
         const dKey = "diet_" + todayStr + "_" + isVeg + "_" + idx;
         if (savedData[dKey]) {
-          doneMeals.push(m.text.split(":")[0]);
+          doneMeals.push(m.text.split(":").at(0));
           totalKcal += m.kcal;
           totalProt += m.prot;
         }
@@ -1047,14 +1006,7 @@
 
       fetch(SHEET_API, {
         method: "POST",
-        body: JSON.stringify({
-          type: "diet",
-          date: dStr,
-          mode: isVeg ? "Veg" : "Non-Veg",
-          meals: doneMeals.join(", "),
-          totalKcal: totalKcal,
-          totalProt: totalProt
-        })
+        body: JSON.stringify({ type: "diet", date: dStr, mode: isVeg ? "Veg" : "Non-Veg", meals: doneMeals.join(", "), totalKcal: totalKcal, totalProt: totalProt })
       }).then(() => {
         document.getElementById("dietSyncMsg").innerText = `✅ Saved Diet (${totalKcal} kcal • ${totalProt}g Protein) to Diet_Logs tab!`;
       }).catch(() => {
@@ -1073,7 +1025,7 @@
 
       fetch(SHEET_API, {
         method: "POST",
-                body: JSON.stringify({ type: "weight", date: dStr, emptyWt: wt, waist: waist, notes: notes })
+        body: JSON.stringify({ type: "weight", date: dStr, emptyWt: wt, waist: waist, notes: notes })
       }).then(() => {
         document.getElementById("weightInput").value = "";
         document.getElementById("waistInput").value = "";
@@ -1111,9 +1063,11 @@
       document.getElementById("timerText").innerText = m + ":" + sec;
     }
 
+    applyUserProfileUI();
     renderTabs();
     renderWorkouts();
   </script>
+  <script src="fitpal_addons.js"></script>
 </body>
 </html>
 
