@@ -7,36 +7,39 @@
   window.openYtDemo = function(query) {
     const slash = String.fromCharCode(47);
     const qMark = String.fromCharCode(63);
-    const url = "https:" + slash + slash + "https://youtube.com" + slash + "results" + qMark + "search_query=" + encodeURIComponent(query);
+    const url = "https:" + slash + slash + "www." + "youtube" + ".com" + slash + "results" + qMark + "search_query=" + encodeURIComponent(query);
     window.open(url, "_blank", "noopener");
   };
 
-  // Mystical Lord Shiva in Yoga Nidra / Dhyana Silhouette Artwork
+  // High-Detail Adiyogi / Lord Shiva Cosmic Meditation Logo
   const SHIVA_YOGA_SVG = `
-    <svg width="74" height="74" viewBox="0 0 120 120" fill="none">
+    <svg width="84" height="84" viewBox="0 0 140 140" fill="none">
       <defs>
-        <radialGradient id="shivaAura" cx="50%" cy="45%" r="50%">
-          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.5"/>
-          <stop offset="70%" stop-color="#1e3a8a" stop-opacity="0.2"/>
-          <stop offset="100%" stop-color="#050811" stop-opacity="0"/>
+        <radialGradient id="adiAura" cx="50%" cy="48%" r="50%">
+          <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.35"/>
+          <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.22"/>
+          <stop offset="100%" stop-color="#040812" stop-opacity="0"/>
         </radialGradient>
-        <linearGradient id="shivaSil" x1="60" y1="15" x2="60" y2="105" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#0f172a"/>
+        <linearGradient id="adiBody" x1="70" y1="20" x2="70" y2="120" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#1e293b"/>
           <stop offset="100%" stop-color="#020617"/>
         </linearGradient>
       </defs>
-      <circle cx="60" cy="60" r="56" fill="url(#shivaAura)" stroke="rgba(56,189,248,0.45)" stroke-width="1.5"/>
-      <path d="M67 22 A7 7 0 1 0 74 29 A5.5 5.5 0 1 1 67 22 Z" fill="#fbbf24"/>
-      <line x1="25" y1="22" x2="25" y2="98" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
-      <path d="M19 32 Q19 24 25 22 Q31 24 31 32" stroke="#38bdf8" stroke-width="2" fill="none" opacity="0.8"/>
-      <circle cx="60" cy="24" r="6.5" fill="url(#shivaSil)" stroke="#38bdf8" stroke-width="1.2"/>
-      <ellipse cx="60" cy="36" rx="9" ry="10.5" fill="url(#shivaSil)" stroke="#38bdf8" stroke-width="1.3"/>
-      <line x1="56.5" y1="34" x2="63.5" y2="34" stroke="#fbbf24" stroke-width="1.2"/>
-      <line x1="56.5" y1="36.5" x2="63.5" y2="36.5" stroke="#fbbf24" stroke-width="1.2"/>
-      <circle cx="60" cy="35.2" r="1.3" fill="#ef4444"/>
-      <path d="M39 68 C40 52 48 48 60 48 C72 48 80 52 81 68 L74 82 L46 82 Z" fill="url(#shivaSil)" stroke="#38bdf8" stroke-width="1.3"/>
-      <path d="M41 56 Q33 72 48 79 L72 79 Q87 72 79 56" stroke="#38bdf8" stroke-width="2" fill="none"/>
-      <path d="M31 86 C31 79 45 78 60 78 C75 78 89 79 89 86 C89 93 74 95 60 95 C46 95 31 93 31 86 Z" fill="url(#shivaSil)" stroke="#fbbf24" stroke-width="1.5"/>
+      <circle cx="70" cy="70" r="64" fill="url(#adiAura)" stroke="rgba(251,191,36,0.45)" stroke-width="1.5"/>
+      <circle cx="70" cy="70" r="56" stroke="rgba(56,189,248,0.25)" stroke-width="1" stroke-dasharray="4 3"/>
+      <path d="M84 26 A9 9 0 1 0 93 35 A7 7 0 1 1 84 26 Z" fill="#fbbf24"/>
+      <path d="M58 29 C58 20 82 20 82 29 Z" fill="url(#adiBody)" stroke="#fbbf24" stroke-width="1.3"/>
+      <path d="M52 38 C46 46 45 58 48 66" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M88 38 C94 46 95 58 92 66" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M55 32 C55 25 85 25 85 32 L83 54 C81 64 75 68 70 68 C65 68 59 64 57 54 Z" fill="url(#adiBody)" stroke="#38bdf8" stroke-width="1.5"/>
+      <path d="M60 44 Q64 46.5 67 44" stroke="#fbbf24" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+      <path d="M73 44 Q76 46.5 80 44" stroke="#fbbf24" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+      <line x1="64" y1="36" x2="76" y2="36" stroke="#e2e8f0" stroke-width="1.2"/>
+      <line x1="65" y1="38.5" x2="75" y2="38.5" stroke="#e2e8f0" stroke-width="1.2"/>
+      <ellipse cx="70" cy="37.2" rx="1.3" ry="2.2" fill="#ef4444"/>
+      <path d="M32 104 C34 80 50 73 70 73 C90 73 106 80 108 104 Z" fill="url(#adiBody)" stroke="#38bdf8" stroke-width="1.6"/>
+      <path d="M54 75 Q70 92 86 75" stroke="#fbbf24" stroke-width="2" stroke-dasharray="2 2.5" fill="none"/>
+      <line x1="26" y1="106" x2="114" y2="106" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
     </svg>`;
 
   navBottom.style.gridTemplateColumns = "repeat(2, 1fr)";
@@ -44,11 +47,11 @@
   yogaBtn.type = "button";
   yogaBtn.className = "nav-btn";
   yogaBtn.id = "rishiYogaTabBtn";
-  yogaBtn.innerHTML = "🕉️ RishiYoga • PrasuPrana";
+  yogaBtn.innerHTML = "🔱 Kayakalpa";
   yogaBtn.onclick = function() {
     document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
     yogaBtn.classList.add("active");
-    ["workoutSection", "dietSection", "smartToolsSection"].forEach(id => {
+    new Array("workoutSection", "dietSection", "smartToolsSection").forEach(id => {
       const el = document.getElementById(id);
       if (el) el.style.display = "none";
     });
@@ -151,10 +154,10 @@
     },
     {
       cat: "Inner Power & Focus (ఓంకార ధ్యాన శక్తి)",
-      grantha: "📜 మూల గ్రంథం: భగవద్గీత (ధ్యాన యోగం - 6.19)",
-      quote: "“యథా దీపో నివాతస్థో నేంగతే సోపమా స్మృతా” — గాలి లేని చోట దీపం కదలకుండా వెలిగినట్లు, ధ్యానంలో మనస్సు స్థిరంగా ఉంటుంది.",
+      grantha: "📜 మూల గ్రంథం: భగవద్గీత (ధ్యాన యోగం - 6.19)",      quote: "“యథా దీపో నివాతస్థో నేంగతే సోపమా స్మృతా” — గాలి లేని చోట దీపం కదలకుండా వెలిగినట్లు, ధ్యానంలో మనస్సు స్థిరంగా ఉంటుంది.",
       title: "3. ఓంకార ధ్యానం & త్రాటక సాధన (Eye & Mind Power)",
-      time: "7 నిమిషాలు • కంటి చూపు & మానసిక బలం",      telugu: "ప్రయోజనాలు: మొబైల్/ల్యాప్‌టాప్ వాడకం వల్ల వచ్చే కళ్ల అలసట తగ్గి, ఏకాగ్రత మరియు జ్ఞాపకశక్తి పెరుగుతాయి.\n\nచేసే విధానం:\n• కళ్లు మూసుకుని 11 సార్లు దీర్ఘంగా 'ఓం' కారం జపిస్తూ శ్వాసపై దృష్టి పెట్టండి.",
+      time: "7 నిమిషాలు • కంటి చూపు & మానసిక బలం",
+      telugu: "ప్రయోజనాలు: మొబైల్/ల్యాప్‌టాప్ వాడకం వల్ల వచ్చే కళ్ల అలసట తగ్గి, ఏకాగ్రత మరియు జ్ఞాపకశక్తి పెరుగుతాయి.\n\nచేసే విధానం:\n• కళ్లు మూసుకుని 11 సార్లు దీర్ఘంగా 'ఓం' కారం జపిస్తూ శ్వాసపై దృష్టి పెట్టండి.",
       yt: "Om meditation and Trataka eye exercise benefits"
     }
   );
@@ -163,16 +166,16 @@
   yogaSection.id = "rishiYogaSection";
   yogaSection.style.display = "none";
   yogaSection.innerHTML = `
-    <div class="card" style="background:radial-gradient(circle at top right, #1e3a8a, #050811 75%); border:1.5px solid #38bdf8; margin-bottom:12px;">
+    <div class="card" style="background:radial-gradient(circle at left, #0f2942, #040812 75%); border:1.5px solid rgba(251,191,36,0.5); margin-bottom:12px;">
       <div style="display:flex; align-items:center; gap:14px;">
         <div style="flex-shrink:0;">${SHIVA_YOGA_SVG}</div>
         <div>
-          <div style="font-size:18.5px; font-weight:900; letter-spacing:0.3px; color:#fff;">Rishi<span style="color:#fbbf24;">Yoga</span> • Prasu<span style="color:#f472b6;">Prana</span></div>
-          <div style="font-size:13px; font-weight:800; color:#34d399;">&amp; AnanthaShakti</div>
-          <div style="font-size:11px; color:#cbd5e1; margin-top:2px;">తెలుగు యోగా • Anti-Aging &amp; Holistic Strength</div>
+          <div style="font-size:10px; font-weight:900; letter-spacing:1.6px; color:#38bdf8;">ANCIENT VEDIC LONGEVITY</div>
+          <div style="font-size:22px; font-weight:900; letter-spacing:0.6px; color:#fff;">KAYA<span style="color:#fbbf24;">KALPA</span></div>
+          <div style="font-size:11.5px; color:#cbd5e1; margin-top:2px;">తెలుగు యోగా • ప్రాణాయామం • Anti-Aging</div>
         </div>
       </div>
-      <div style="margin-top:10px; padding:9px 11px; background:rgba(56,189,248,0.1); border-left:3px solid #fbbf24; border-radius:8px; font-size:12px; color:#fef3c7; font-style:italic;">
+      <div style="margin-top:10px; padding:9px 11px; background:rgba(251,191,36,0.08); border-left:3px solid #fbbf24; border-radius:8px; font-size:12px; color:#fef3c7; font-style:italic;">
         "సమత్వం యోగ ఉచ్యతే" — భగవద్గీత (2.48): శరీరం మరియు మనస్సును సమతుల్యంగా ఉంచడమే యోగా.
       </div>
       <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; margin-top:12px;">
